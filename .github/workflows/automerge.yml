@@ -1,0 +1,96 @@
+# Merges a pull request without a maintainer when it only adds an entry (and, if needed, its model's price or
+# its provider's logo) and passes the check. scripts/gate.py decides; see MAINTAINERS.md, "Automatic merging".
+#
+# pull_request_target runs this file and scripts/gate.py as they are on main, with a token that can merge.
+# Nothing from the pull request is run: its files are merged into the working tree and read as data, and the
+# merge's changes are confined to entries, prices.yaml, providers.yaml and logos before build.py (from main)
+# reads them.
+name: Merge entries automatically
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number"
+        required: true
+      merge:
+        description: "Merge when the check passes (off: report only)"
+        type: boolean
+        default: false
+permissions: {}
+concurrency:            # one run per pull request; a newer push supersedes a waiting check
+  group: automerge-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write        # merge
+      pull-requests: write   # comment, labels
+      issues: write          # labels
+      actions: write         # start sync-site.yml and reevaluate.yml: a merge by this token starts no push workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number || inputs.pr }}
+      MERGE: ${{ github.event_name == 'pull_request_target' || inputs.merge }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check the pull request
+        id: gate
+        run: |
+          cp scripts/gate.py "$RUNNER_TEMP/gate.py"
+          info=$(gh pr view "$PR" --json headRefOid,author,state -q '[.headRefOid, .author.login, .state] | @tsv')
+          IFS=$'\t' read -r head author state <<< "$info"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          if [ "$state" != OPEN ]; then echo "verdict=closed" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
+          if [ "$(git rev-parse refs/remotes/pr/head)" != "$head" ]; then
+            echo "verdict=moved" >> "$GITHUB_OUTPUT"; echo "the pull request moved; its new run checks it"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -I "$RUNNER_TEMP/gate.py" --head "$head" --author "$author" \
+            --report "$RUNNER_TEMP/report.md" --outputs "$GITHUB_OUTPUT"
+      - name: Report on the pull request
+        if: ${{ contains(fromJSON('["pass","fix","maintainer"]'), steps.gate.outputs.verdict) }}
+        env:
+          VERDICT: ${{ steps.gate.outputs.verdict }}
+        run: |
+          if [ "$VERDICT" = pass ] && [ "$MERGE" != true ]; then
+            sed -i 's/^\*\*Automatic check passed\.\*\*.*/**Automatic check passed** (report only, not merged)./' "$RUNNER_TEMP/report.md"
+          fi
+          id=$(gh api "repos/$GH_REPO/issues/$PR/comments" --paginate \
+            -q '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- funcadbench-gate -->"))) | .id' | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GH_REPO/issues/comments/$id" -F "body=@$RUNNER_TEMP/report.md" > /dev/null
+          else
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/report.md"
+          fi
+          gh label create needs-changes --color d93f0b --description "Automatic check: the submitter fixes something" 2>/dev/null || true
+          gh label create needs-maintainer --color 5319e7 --description "Changes more than a submission; a maintainer looks" 2>/dev/null || true
+          case "$VERDICT" in
+            pass)       gh pr edit "$PR" --remove-label needs-changes --remove-label needs-maintainer || true ;;
+            fix)        gh pr edit "$PR" --add-label needs-changes --remove-label needs-maintainer || true ;;
+            maintainer) gh pr edit "$PR" --add-label needs-maintainer --remove-label needs-changes || true ;;
+          esac
+      - name: Merge and publish
+        if: ${{ steps.gate.outputs.verdict == 'pass' && env.MERGE == 'true' }}
+        env:
+          HEAD_SHA: ${{ steps.gate.outputs.head }}
+        run: |
+          gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"
+          gh workflow run sync-site.yml --ref main
+          gh workflow run reevaluate.yml --ref main   # the oldest self-reported entry not yet re-evaluated

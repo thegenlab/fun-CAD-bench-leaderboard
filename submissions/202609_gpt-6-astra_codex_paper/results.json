@@ -1,0 +1,143 @@
+{
+ "benchmark": "FunCADBench",
+ "results": {
+  "1": {
+   "status": "not_passed"
+  },
+  "2": {
+   "status": "passed"
+  },
+  "3": {
+   "status": "passed"
+  },
+  "4": {
+   "status": "passed"
+  },
+  "5": {
+   "status": "passed"
+  },
+  "6": {
+   "status": "not_passed"
+  },
+  "7": {
+   "status": "not_passed"
+  },
+  "8": {
+   "status": "passed"
+  },
+  "9": {
+   "status": "not_passed"
+  },
+  "10": {
+   "status": "not_passed"
+  },
+  "11": {
+   "status": "not_passed"
+  },
+  "12": {
+   "status": "passed"
+  },
+  "13": {
+   "status": "not_passed"
+  },
+  "14": {
+   "status": "not_passed"
+  },
+  "15": {
+   "status": "passed"
+  },
+  "16": {
+   "status": "not_passed"
+  },
+  "17": {
+   "status": "passed"
+  },
+  "18": {
+   "status": "passed"
+  },
+  "19": {
+   "status": "passed"
+  },
+  "20": {
+   "status": "not_passed"
+  },
+  "21": {
+   "status": "passed"
+  },
+  "22": {
+   "status": "passed"
+  },
+  "23": {
+   "status": "passed"
+  },
+  "24": {
+   "status": "passed"
+  },
+  "25": {
+   "status": "not_passed"
+  },
+  "26": {
+   "status": "passed"
+  },
+  "27": {
+   "status": "passed"
+  },
+  "28": {
+   "status": "passed"
+  },
+  "29": {
+   "status": "passed"
+  },
+  "30": {
+   "status": "not_passed"
+  },
+  "31": {
+   "status": "passed"
+  },
+  "32": {
+   "status": "not_passed"
+  },
+  "33": {
+   "status": "passed"
+  },
+  "34": {
+   "status": "not_passed"
+  },
+  "35": {
+   "status": "not_passed"
+  },
+  "36": {
+   "status": "not_passed"
+  },
+  "37": {
+   "status": "passed"
+  },
+  "38": {
+   "status": "not_passed"
+  },
+  "39": {
+   "status": "passed"
+  },
+  "40": {
+   "status": "not_passed"
+  },
+  "41": {
+   "status": "not_passed"
+  },
+  "42": {
+   "status": "not_passed"
+  },
+  "43": {
+   "status": "not_passed"
+  },
+  "44": {
+   "status": "not_passed"
+  },
+  "45": {
+   "status": "not_passed"
+  },
+  "46": {
+   "status": "not_passed"
+  }
+ }
+}

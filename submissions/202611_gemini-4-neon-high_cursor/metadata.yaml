@@ -1,0 +1,25 @@
+name: "Gemini 4 Neon"
+organization: "FunCADBench team"
+model: "gemini-4-neon-high"
+agent: "cursor"
+reasoning: "high"
+
+track: harness
+protocol: v1
+date: "2026-11-30"
+status: team               # run and evaluated by the FunCADBench team; data in this repository's Releases
+sandbox: gvisor
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202611_gemini-4-neon-high_cursor/202611_gemini-4-neon-high_cursor_submission.tar.gz"
+
+medians:
+  active_minutes: 69.7
+
+notes: >-
+  Run on the gvisor-kernel branch (0aa0315) with Cursor CLI 2026.11.22-e9042b2
+  in a Linux GPU container, with the three temporary workarounds reported in
+  issue #1 of the pre-release harness repository (adding gemini-4-neon-* to
+  cursor_model_catalogue.json, staging snapshot_paths.py in formal_worker.py,
+  and a 1.5s dispatch stagger in bench_batch.py).
+  Token usage per task in results.json was added by the maintainers on 2026-12-02 from the
+  trajectories in the artifacts, with the accounting of `bench report` (FunCAD-Harness main); tasks 9
+  and 45 have none because the archive does not hold their turns.

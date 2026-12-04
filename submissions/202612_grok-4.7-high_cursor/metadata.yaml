@@ -1,0 +1,22 @@
+name: "Grok 4.7"
+organization: "FunCADBench team"
+model: "grok-4.7-high"
+agent: "cursor"
+reasoning: "high"
+
+track: harness
+protocol: v1
+date: "2026-12-01"
+status: team               # run and evaluated by the FunCADBench team; data in this repository's Releases
+sandbox: gvisor
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_grok-4.7-high_cursor/202612_grok-4.7-high_cursor_submission.tar.gz"
+
+medians:
+  active_minutes: 153.0
+
+notes: >-
+  Run on the gvisor-kernel branch (0aa0315) with Cursor CLI 2026.11.22-e9042b2
+  in a Linux GPU container, with the temporary workarounds reported in
+  issue #1 of the pre-release harness repository (adding Grok 4.7 256K runtime labels to
+  cursor_model_catalogue.json, staging snapshot_paths.py in formal_worker.py,
+  and a 2.0s dispatch stagger in bench_batch.py).

@@ -1,0 +1,22 @@
+name: "DeepSeek-V4-Pro"
+organization: "FunCADBench team"
+model: "deepseek-v4-pro"
+agent: "codex"
+reasoning: "high"
+
+status: team               # run and evaluated by the FunCADBench team; data in this repository's Releases
+
+track: harness
+protocol: v1
+date: "2026-12-03"
+sandbox: gvisor
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_deepseek-v4-pro_codex/202612_deepseek-v4-pro_codex_submission.tar.gz"
+
+medians:
+  active_minutes: 153.1
+
+notes: >-
+  Run on FunCAD-Harness main (597b06d) in a Linux GPU container using Codex
+  CLI 0.172.0 through a custom CliAdapter routing to an enterprise
+  OpenAI-compatible gateway (host declared via allowed_domains, web search
+  disabled, --output-schema omitted for tool-calling compatibility).

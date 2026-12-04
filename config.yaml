@@ -1,0 +1,27 @@
+# How scores get onto the leaderboard. See PROTOCOL.md, "How scores are checked".
+#
+#   self-report   Submitters run the evaluation program themselves and report the results with their
+#                 artifacts. Every well-formed entry is listed; the maintainers evaluate a sample again.
+#   official      The maintainers run the evaluation program on every submitted design and binding.
+#                 An entry is listed with a score only once all 46 tasks have been evaluated by them.
+#
+# Switching needs nothing else: entries keep the same files in both modes.
+evaluation_mode: self-report
+
+# The maintainers' organization, as `organization` names it. Their own runs (`status: reference` for the
+# paper's, `status: team` for later ones) are shown as team-verified and keep their data in this
+# repository's Releases; every other entry's data is in its submitter's own data repository.
+team: FunCADBench team
+
+# GitHub logins of the team. scripts/gate.py merges their pull requests that change only entries, prices and
+# logos without a maintainer, like a submitter's; a submitter's pull request may only add (see MAINTAINERS.md).
+team_members: [Godheritage, wutongabc]
+
+# Addresses the page links to. `paper` and `code` are the buttons in the top bar; leave one empty until
+# its address exists and the button is shown as not yet available. `harness` and `leaderboard` are the
+# repositories the Submit page names: FunCAD-Harness, and this repository, where pull requests go.
+links:
+  paper: https://arxiv.org/abs/2610.26861
+  code: https://github.com/thegenlab/fun-CAD-bench
+  harness: https://github.com/thegenlab/fun-CAD-harness
+  leaderboard: https://github.com/thegenlab/fun-CAD-bench-leaderboard

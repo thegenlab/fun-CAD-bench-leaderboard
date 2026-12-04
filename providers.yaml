@@ -1,0 +1,45 @@
+# Model providers: the logo under an entry's column on the page, and the column's colour.
+#
+# An entry's provider is `provider` in its metadata.yaml when that is set (one of the keys below); otherwise the
+# first row whose `match`, a regular expression with case ignored, is found in the entry's model identifier or
+# name. An open-track system takes its models' provider when they all share one.
+#
+# `logo` is a file in assets/providers/: a single-colour SVG with viewBox "0 0 24 24", drawn in currentColor,
+# holding only shapes (path, circle, ellipse, rect, polygon, g, title). The logos here are from lobehub/icons
+# (MIT, @lobehub/icons-static-svg 1.107.0, https://github.com/lobehub/lobe-icons).
+#
+# `hue` is one of the chart's eight colour slots (openai, anthropic, google, zai, moonshot, meta, xai, deepseek)
+# or `other`, grey. The chart keeps to eight hues so that columns stay told apart; every other provider's
+# columns are grey and named by their logo, the legend and the tooltip.
+providers:
+  - {key: openai, name: OpenAI, match: '\bgpt|\bo\d\b|chatgpt', logo: openai.svg, hue: openai}
+  - {key: anthropic, name: Anthropic, match: 'claude|fable|opus|sonnet|haiku', logo: anthropic.svg, hue: anthropic}
+  - {key: google, name: Google, match: 'gemini|gemma', logo: google.svg, hue: google}
+  - {key: xai, name: xAI, match: 'grok', logo: xai.svg, hue: xai}
+  - {key: moonshot, name: Moonshot AI, match: 'kimi|moonshot', logo: moonshot.svg, hue: moonshot}
+  - {key: zai, name: Z.ai, match: '\bglm|zhipu|chatglm', logo: zai.svg, hue: zai}
+  - {key: meta, name: Meta, match: 'muse|llama', logo: meta.svg, hue: meta}
+  - {key: deepseek, name: DeepSeek, match: 'deepseek', logo: deepseek.svg, hue: deepseek}
+  - {key: alibaba, name: Alibaba (Qwen), match: 'qwen|qwq|tongyi', logo: alibaba.svg, hue: other}
+  - {key: bytedance, name: ByteDance (Doubao), match: 'doubao|bytedance|\bseed-?\d|\bseed-(oss|code)', logo: bytedance.svg, hue: other}
+  - {key: tencent, name: Tencent (Hunyuan), match: 'hunyuan|\bhy-?\d|\bhy-|tencent', logo: tencent.svg, hue: other}
+  - {key: baidu, name: Baidu (ERNIE), match: 'ernie|wenxin', logo: baidu.svg, hue: other}
+  - {key: minimax, name: MiniMax, match: 'minimax|\babab', logo: minimax.svg, hue: other}
+  - {key: stepfun, name: StepFun, match: 'stepfun|\bstep-?\d', logo: stepfun.svg, hue: other}
+  - {key: xiaomi, name: Xiaomi (MiMo), match: '\bmimo', logo: xiaomi.svg, hue: other}
+  - {key: meituan, name: Meituan (LongCat), match: 'longcat', logo: meituan.svg, hue: other}
+  - {key: antgroup, name: Ant Group (Ling), match: '\bling-|\bring-|bailing|inclusionai', logo: antgroup.svg, hue: other}
+  - {key: iflytek, name: iFlytek (Spark), match: 'iflytek|\bspark-?(x|\d|max|ultra|pro)', logo: iflytek.svg, hue: other}
+  - {key: baichuan, name: Baichuan, match: 'baichuan', logo: baichuan.svg, hue: other}
+  - {key: 01ai, name: 01.AI (Yi), match: '\byi-|01-?ai', logo: 01ai.svg, hue: other}
+  - {key: sensetime, name: SenseTime (SenseNova), match: 'sensenova|sensechat', logo: sensetime.svg, hue: other}
+  - {key: kuaishou, name: Kuaishou (KAT), match: '\bkat-|kwaipilot|kwaikat', logo: kuaishou.svg, hue: other}
+  - {key: shailab, name: Shanghai AI Lab (Intern), match: 'internlm|\bintern-?s\d', logo: shailab.svg, hue: other}
+  - {key: mistral, name: Mistral, match: 'mistral|magistral|devstral|codestral|ministral|pixtral', logo: mistral.svg, hue: other}
+  - {key: amazon, name: Amazon (Nova), match: 'amazon|\bnova-', logo: amazon.svg, hue: other}
+  - {key: microsoft, name: Microsoft, match: 'microsoft|\bphi-?\d|\bmai-', logo: microsoft.svg, hue: other}
+  - {key: cohere, name: Cohere, match: 'cohere|\bcommand-', logo: cohere.svg, hue: other}
+  - {key: nvidia, name: NVIDIA, match: 'nvidia|nemotron', logo: nvidia.svg, hue: other}
+  - {key: ai21, name: AI21 Labs, match: 'ai21|jamba', logo: ai21.svg, hue: other}
+  - {key: reka, name: Reka, match: '\breka', logo: reka.svg, hue: other}
+  - {key: cursor, name: Cursor, match: '\bcomposer', logo: cursor.svg, hue: other}

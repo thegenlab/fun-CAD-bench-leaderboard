@@ -1,0 +1,23 @@
+name: "GLM-5.3"
+organization: "FunCADBench team"
+model: "glm-5.3"
+agent: "codex"
+reasoning: "high"
+
+status: team               # run and evaluated by the FunCADBench team; data in this repository's Releases
+
+track: harness
+protocol: v1
+date: "2026-12-03"
+sandbox: gvisor
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_glm-5.3_codex/202612_glm-5.3_codex_submission.tar.gz"
+
+medians:
+  active_minutes: 166.4
+  tokens_millions: 80.89
+
+notes: >-
+  Run on the gvisor-kernel branch in a Linux GPU container using a Codex-compatible
+  CLI through a custom adapter routing to an enterprise OpenAI-compatible gateway
+  (host declared via allowed_domains, web search disabled), with the temporary
+  workarounds reported in issue #1 of the pre-release harness repository.

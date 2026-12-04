@@ -1,0 +1,34 @@
+# One entry on the FunCADBench leaderboard. Field reference: README.md.
+name: Kimi K3
+model: kimi-code/k3
+agent: Kimi CLI
+reasoning: high
+
+organization: FunCADBench team
+
+track: harness             # harness | open
+protocol: paper            # v1 | paper
+reviewer:
+  model: gpt-6-astra
+  agent: Codex
+  reasoning: medium
+
+date: "2026-09"
+status: reference          # only for the paper's runs
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202609_kimi-k3_kimi-cli_paper/202609_kimi-k3_kimi-cli_paper_submission.tar.gz"
+
+# Per-task medians over all 46 tasks (paper Fig. 6). Cost is the constructor's estimated API cost.
+medians:
+  active_minutes: 173.3
+  tokens_millions: 6.85
+  cost_usd: 3.62
+
+source: "Paper Table 8 (per-task outcomes) and Fig. 6 (medians)"
+notes: >-
+  Run for the paper in September 2026. The tests were bound in the loop by a fixed
+  reviewer (GPT-6 Astra, medium), and the final designs went through one more batch
+  evaluation by the same reviewer model. This is not protocol v1. The Kimi CLI does not expose a separate reasoning-effort control; "high" is the requested setting.
+  The data (designs, bindings, results, trajectories and time ledgers of the 46 tasks, redacted as
+  `bench submit` does, and also account names and IP addresses; see redaction.json) was added on
+  2026-12-02 from the run archive. Each task's design and binding
+  are the last evaluated in its run; the verdicts are the paper's.

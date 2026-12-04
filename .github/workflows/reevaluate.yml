@@ -1,0 +1,151 @@
+# The maintainers' re-evaluation of a self-reported entry: every submitted design and binding is evaluated again
+# with the public evaluation program (no model is called), and the verdicts go into the entry's official.json,
+# which the page then shows as "evaluated". See MAINTAINERS.md, "Evaluating a submission again".
+#
+# The designs are the submitter's code: they run only in the evaluator's sandbox, in jobs whose token can
+# write nothing. Only the last job, which reads verdicts and runs none of that code, may push.
+name: Re-evaluate an entry
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: "Entry directory under submissions/ (empty: the oldest self-reported entry without official.json)"
+        default: ""
+  schedule:
+    - cron: "23 3 * * *"
+permissions: {}
+concurrency:
+  group: reevaluate
+  cancel-in-progress: false
+env:
+  EVALUATOR: https://github.com/thegenlab/fun-CAD-bench.git
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      entry: ${{ steps.plan.outputs.entry }}
+      artifacts: ${{ steps.plan.outputs.artifacts }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - id: plan
+        env:
+          ENTRY: ${{ inputs.entry }}
+        run: |
+          if ! git ls-remote "$EVALUATOR" HEAD > /dev/null 2>&1; then
+            echo "::notice::the evaluator ($EVALUATOR) is not public yet; nothing to do"
+            echo "matrix=[]" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          python3 scripts/reevaluate.py plan --entry "$ENTRY" --chunks 6 | tee -a "$GITHUB_OUTPUT"
+
+  evaluate:
+    needs: plan
+    if: ${{ needs.plan.outputs.matrix != '[]' && needs.plan.outputs.matrix != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    env:
+      ARTIFACTS: ${{ needs.plan.outputs.artifacts }}
+      TASKS: ${{ matrix.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Room on the disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | tail -1
+      - name: Install the evaluator
+        run: |
+          # The sandbox needs user namespaces, which Ubuntu's AppArmor reserves by default; this runner is thrown away.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          git clone --depth 1 "$EVALUATOR" "$RUNNER_TEMP/funcadbench"
+          cd "$RUNNER_TEMP/funcadbench"
+          git log -1 --format='evaluator %h %cs'
+          python3 -m simulation_ready_cad_workflow.validation_pipeline.slim_harness.bench_setup setup
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the submission
+        id: data
+        run: |
+          pip install -q -r requirements.txt
+          root=$(python3 scripts/reevaluate.py fetch "$ARTIFACTS" "$RUNNER_TEMP/submission" | tail -n 1)
+          echo "root=$root" >> "$GITHUB_OUTPUT"
+          ls "$root/tasks" | head -50
+      - name: Evaluate tasks ${{ matrix.tasks }}
+        env:
+          SUBMISSION: ${{ steps.data.outputs.root }}
+        run: |
+          ~/.funcad/bin/funcadbench evaluate "$SUBMISSION" -o "$RUNNER_TEMP/checked" --official -t "$TASKS" -j "$(nproc)"
+          mkdir verdicts && cp "$RUNNER_TEMP"/checked/*.json verdicts/ && cp -r "$RUNNER_TEMP/checked/logs" verdicts/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verdicts-${{ strategy.job-index }}
+          path: verdicts
+
+  record:
+    needs: [plan, evaluate]
+    if: ${{ always() && needs.plan.outputs.matrix != '[]' && needs.plan.outputs.matrix != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commit official.json
+      actions: write    # start sync-site.yml (a push by this token starts no workflow)
+      issues: write     # report a disagreement or a failure
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ENTRY: ${{ needs.plan.outputs.entry }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verdicts-*
+          path: verdicts
+      - name: Write official.json
+        id: record
+        run: |
+          if ! python3 scripts/reevaluate.py record --entry "$ENTRY" --results verdicts > summary.txt; then
+            gh issue create --title "Re-evaluation of $ENTRY failed" \
+              --body "No evaluation job finished; official.json was not written. Run: $RUN"
+            exit 1
+          fi
+          cat summary.txt | tee -a "$GITHUB_OUTPUT"
+          python3 scripts/build.py --check
+      - name: Commit and publish
+        env:
+          PASSED: ${{ steps.record.outputs.passed }}
+          COVERED: ${{ steps.record.outputs.covered }}
+          CHANGED: ${{ steps.record.outputs.changed }}
+          FAILED: ${{ steps.record.outputs.failed }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "submissions/$ENTRY/official.json"
+          git commit -m "Re-evaluated $ENTRY: $PASSED of $COVERED tasks passed${CHANGED:+ (verdict changed: tasks $CHANGED)}" -m "$RUN"
+          for attempt in 1 2 3; do git push origin HEAD:main && break; git pull --rebase origin main; done
+          gh workflow run sync-site.yml --ref main
+          if [ -n "$CHANGED" ] || [ -n "$FAILED" ]; then
+            gh issue create --title "Re-evaluation of $ENTRY: ${CHANGED:+verdicts changed (tasks $CHANGED)}${FAILED:+ not evaluated (tasks $FAILED)}" \
+              --body "The maintainers' evaluation differs from the self-reported results, or could not evaluate some tasks. The page now shows the maintainers' verdicts. Run: $RUN"
+          fi

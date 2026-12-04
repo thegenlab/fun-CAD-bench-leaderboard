@@ -1,0 +1,282 @@
+{
+ "benchmark": "FunCADBench",
+ "task_count": 46,
+ "tasks": [
+  {
+   "id": 1,
+   "family": "BM01",
+   "name": "Hinged toolbox",
+   "name_zh": "工具箱"
+  },
+  {
+   "id": 2,
+   "family": "BM02",
+   "name": "Rack-and-pinion gate",
+   "name_zh": "齿轮齿条闸门"
+  },
+  {
+   "id": 3,
+   "family": "BM03",
+   "name": "Four-bar wiper",
+   "name_zh": "四连杆雨刷"
+  },
+  {
+   "id": 4,
+   "family": "BM04",
+   "name": "Hand-cranked egg beater",
+   "name_zh": "手摇打蛋器"
+  },
+  {
+   "id": 5,
+   "family": "BM05",
+   "name": "Self-locking utility knife",
+   "name_zh": "自动锁美工刀"
+  },
+  {
+   "id": 6,
+   "family": "BM06",
+   "name": "Folding drying rack",
+   "name_zh": "折叠晾衣架"
+  },
+  {
+   "id": 7,
+   "family": "BM07",
+   "name": "Bicycle",
+   "name_zh": "自行车"
+  },
+  {
+   "id": 8,
+   "family": "BM08",
+   "name": "Pedal-operated bin",
+   "name_zh": "脚踏垃圾桶"
+  },
+  {
+   "id": 9,
+   "family": "BM09",
+   "name": "Mechanical alarm clock",
+   "name_zh": "纯机械闹钟"
+  },
+  {
+   "id": 10,
+   "family": "BM10",
+   "name": "Kitchen tongs",
+   "name_zh": "厨房夹钳"
+  },
+  {
+   "id": 11,
+   "family": "BM11",
+   "name": "Retractable ballpoint pen",
+   "name_zh": "按动圆珠笔"
+  },
+  {
+   "id": 12,
+   "family": "BM12",
+   "name": "Nail clipper",
+   "name_zh": "指甲钳"
+  },
+  {
+   "id": 13,
+   "family": "BM13",
+   "name": "One-way ratchet screwdriver",
+   "name_zh": "单向螺丝刀"
+  },
+  {
+   "id": 14,
+   "family": "BM14",
+   "name": "Linearly actuated scissor lift",
+   "name_zh": "线性驱动剪叉升降台"
+  },
+  {
+   "id": 15,
+   "family": "BM15",
+   "name": "Equal-arm balance",
+   "name_zh": "等臂天平"
+  },
+  {
+   "id": 16,
+   "family": "BM16",
+   "name": "Toggle clamp / press",
+   "name_zh": "肘节夹紧／下压机构"
+  },
+  {
+   "id": 17,
+   "family": "BM17",
+   "name": "Dry piston-pump mechanism",
+   "name_zh": "干式活塞泵机构"
+  },
+  {
+   "id": 18,
+   "family": "BM18",
+   "name": "Three-digit combination lock",
+   "name_zh": "三位机械密码锁"
+  },
+  {
+   "id": 19,
+   "family": "BM19",
+   "name": "Two-digit mechanical counter",
+   "name_zh": "两位计数器"
+  },
+  {
+   "id": 20,
+   "family": "BM20",
+   "name": "Three-ball dispenser",
+   "name_zh": "三珠定量分配器"
+  },
+  {
+   "id": 21,
+   "family": "BM21",
+   "name": "Gravity timer",
+   "name_zh": "重力定时器"
+  },
+  {
+   "id": 22,
+   "family": "BM22",
+   "name": "Slider-crank push rod",
+   "name_zh": "曲柄滑块推杆"
+  },
+  {
+   "id": 23,
+   "family": "BM23",
+   "name": "Gravity-pawl turntable",
+   "name_zh": "重力棘爪转盘"
+  },
+  {
+   "id": 24,
+   "family": "BM24",
+   "name": "Sliding-bolt gate",
+   "name_zh": "插销小门"
+  },
+  {
+   "id": 25,
+   "family": "BM25",
+   "name": "Three-stage gear reducer",
+   "name_zh": "三级齿轮减速器"
+  },
+  {
+   "id": 26,
+   "family": "BM42",
+   "name": "Desktop display turntable",
+   "name_zh": "桌面展示转盘"
+  },
+  {
+   "id": 27,
+   "family": "BM45",
+   "name": "Small swing gate",
+   "name_zh": "小型摆门"
+  },
+  {
+   "id": 28,
+   "family": "BM47",
+   "name": "Tilting desktop mirror",
+   "name_zh": "可倾斜桌面镜架"
+  },
+  {
+   "id": 29,
+   "family": "BM49",
+   "name": "Folding wall hook",
+   "name_zh": "折叠墙钩"
+  },
+  {
+   "id": 30,
+   "family": "BM50",
+   "name": "Spring clothespin",
+   "name_zh": "弹簧衣夹"
+  },
+  {
+   "id": 31,
+   "family": "BM51",
+   "name": "Scissors",
+   "name_zh": "剪刀"
+  },
+  {
+   "id": 32,
+   "family": "BM52",
+   "name": "Ratchet hand winch",
+   "name_zh": "棘轮式手摇绞盘"
+  },
+  {
+   "id": 33,
+   "family": "BM53",
+   "name": "Spring-latch door lock",
+   "name_zh": "弹簧斜舌门把手锁"
+  },
+  {
+   "id": 34,
+   "family": "BM54",
+   "name": "Reversible dual-pawl ratchet wrench",
+   "name_zh": "可换向双棘爪棘轮扳手"
+  },
+  {
+   "id": 35,
+   "family": "BM56",
+   "name": "Full-cycle ratchet crimper",
+   "name_zh": "全行程棘轮压接钳"
+  },
+  {
+   "id": 36,
+   "family": "BM57",
+   "name": "Geneva indexing table with overload clutch",
+   "name_zh": "带过载离合器的槽轮分度台"
+  },
+  {
+   "id": 37,
+   "family": "BM58",
+   "name": "Folding shopping cart",
+   "name_zh": "折叠购物小推车"
+  },
+  {
+   "id": 38,
+   "family": "BM59",
+   "name": "Mechanical 4 × 4 puzzle cube",
+   "name_zh": "机械四阶魔方"
+  },
+  {
+   "id": 39,
+   "family": "BM60",
+   "name": "Twin-cylinder engine linkage",
+   "name_zh": "双缸发动机传动"
+  },
+  {
+   "id": 40,
+   "family": "BM62",
+   "name": "Four-station indexing table",
+   "name_zh": "四工位间歇分度台"
+  },
+  {
+   "id": 41,
+   "family": "W05",
+   "name": "Synchronized parallel gripper",
+   "name_zh": "同步平行夹持器"
+  },
+  {
+   "id": 42,
+   "family": "W07",
+   "name": "Releasable reduction winch",
+   "name_zh": "止回与可释放减速绞盘"
+  },
+  {
+   "id": 43,
+   "family": "W09",
+   "name": "Baby stroller",
+   "name_zh": "婴儿推车"
+  },
+  {
+   "id": 44,
+   "family": "W10",
+   "name": "Height- and tilt-adjustable worktable",
+   "name_zh": "升降倾斜工作台"
+  },
+  {
+   "id": 45,
+   "family": "W11",
+   "name": "Coin sorter and counter",
+   "name_zh": "硬币分拣计数机"
+  },
+  {
+   "id": 46,
+   "family": "W12",
+   "name": "Interchangeable-tune music box",
+   "name_zh": "可换曲音乐盒"
+  }
+ ]
+}

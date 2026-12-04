@@ -1,0 +1,22 @@
+{
+ "self_binding": {
+  "description": "Each archived design was bound twice: by its constructor model (self-binding) and by the independent reviewer whose binding was replayed. Counts are designs with a verdict from both.",
+  "date": "2026-11-14",
+  "time_limit_minutes": 40,
+  "rows": [
+   {"model": "Fable 5.1", "run": 41, "judged": 39, "both_pass": 30, "self_only_pass": 0, "independent_only_pass": 1, "both_fail": 8, "no_verdict": 2},
+   {"model": "Kimi K3", "run": 25, "judged": 23, "both_pass": 13, "self_only_pass": 2, "independent_only_pass": 1, "both_fail": 7, "no_verdict": 2},
+   {"model": "GPT-6 Astra", "run": 37, "judged": 37, "both_pass": 18, "self_only_pass": 1, "independent_only_pass": 2, "both_fail": 16, "no_verdict": 0},
+   {"model": "Grok 4.6", "run": 36, "judged": 36, "both_pass": 16, "self_only_pass": 0, "independent_only_pass": 2, "both_fail": 18, "no_verdict": 0}
+  ],
+  "kappa": 0.86
+ },
+ "fault_injection": {
+  "description": "One fault was injected into each of 40 designs that had passed; a fault counts as detected when the harness verdict is no longer PASS. Controls are unchanged passing designs.",
+  "date": "2026-11-13",
+  "faults": 40,
+  "detected": 39,
+  "controls": 10,
+  "controls_pass": 10
+ }
+}

@@ -1,0 +1,32 @@
+# One entry on the FunCADBench leaderboard, written by `bench report`.
+name: "Hunyuan 4.0"
+organization: "FunCADBench team"
+model: "hy4"
+agent: "codex"
+reasoning: "high"
+
+status: team
+track: harness
+protocol: v1
+date: "2026-12-03"
+# full; shared-proc: made in a container whose /proc the sandbox shared; gvisor: the full sandbox in a
+# gVisor kernel (a container that refuses a new /proc), whose sandbox starts take longer.
+sandbox: gvisor
+# Where the submission written by `bench submit` can be downloaded. Publish that directory, not this
+# run directory: the run directory also holds the agents' private session files.
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_hy4_codex/202612_hy4_codex_submission.tar.gz"
+
+# Per-task medians: active time over all tasks; the constructor's tokens over the tasks whose usage was
+# reported (each task's usage is in results.json). The leaderboard prices it; no cost is entered here.
+medians:
+  active_minutes: 153.8
+  tokens_millions: 91.54
+
+notes: >-
+  Tasks 4 and 21 were restarted in a separate workspace after provider interruptions
+  prevented the original sessions from continuing. Both exhausted the replacement
+  budget without passing. Their replacement records are included once each in
+  the 46-task total; no additional passes resulted. For the 34 completed-usage tasks
+  whose sandbox rollouts were pruned before bench report, cached_input_tokens and
+  per-thread totals were recovered from each turn's Codex turn.completed events
+  deduplicated by thread_id.

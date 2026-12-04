@@ -1,0 +1,22 @@
+name: "GPT-6.1 Sol"
+organization: "FunCADBench team"
+model: "gpt-6.1-sol"
+agent: "codex"
+reasoning: "high"
+
+track: harness
+protocol: v1
+date: "2026-12-02"
+status: team               # run and evaluated by the FunCADBench team; data in this repository's Releases
+sandbox: gvisor
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_gpt-6.1-sol_codex/202612_gpt-6.1-sol_codex_submission.tar.gz"
+
+medians:
+  active_minutes: 130.4
+
+notes: >-
+  Run on the gvisor-kernel branch (0aa0315) in a Linux GPU container using
+  Codex CLI 0.172.0 through a custom CliAdapter routing to an enterprise
+  OpenAI-compatible gateway (host declared via allowed_domains, web search
+  disabled), with the temporary SDK/stagger workarounds reported in
+  issue #1 of the pre-release harness repository.
