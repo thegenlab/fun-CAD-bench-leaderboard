@@ -1,0 +1,814 @@
+{
+ "task_count": 46,
+ "reference": "202611_gemini-4-neon-high_cursor",
+ "default_entries": [
+  "202611_gemini-4-neon-high_cursor",
+  "202612_gpt-6.2-astra_codex",
+  "202609_fable-5.1_cursor_paper"
+ ],
+ "entries": [
+  {
+   "key": "202611_gemini-4-neon-high_cursor",
+   "name": "Gemini 4 Neon",
+   "color": "var(--v-google)",
+   "passed": 40
+  },
+  {
+   "key": "202612_gpt-6.2-astra_codex",
+   "name": "GPT-6.2-Astra",
+   "color": "var(--v-openai)",
+   "passed": 37
+  },
+  {
+   "key": "202609_fable-5.1_cursor_paper",
+   "name": "Fable 5.1",
+   "color": "var(--v-anthropic)",
+   "passed": 32
+  },
+  {
+   "key": "202612_gpt-6.1-sol_codex",
+   "name": "GPT-6.1 Sol",
+   "color": "var(--v-openai)",
+   "passed": 28
+  },
+  {
+   "key": "202612_grok-4.7-high_cursor",
+   "name": "Grok 4.7",
+   "color": "var(--v-xai)",
+   "passed": 24
+  },
+  {
+   "key": "202609_gpt-6-astra_codex_paper",
+   "name": "GPT-6 Astra",
+   "color": "var(--v-openai)",
+   "passed": 22
+  },
+  {
+   "key": "202612_muse-wonder-1.0-high_cursor",
+   "name": "Muse Wonder 1.0",
+   "color": "var(--v-meta)",
+   "passed": 22
+  },
+  {
+   "key": "202609_grok-4.6_cursor_paper",
+   "name": "Grok 4.6",
+   "color": "var(--v-xai)",
+   "passed": 19
+  },
+  {
+   "key": "202612_deepseek-v4-pro_codex",
+   "name": "DeepSeek-V4-Pro",
+   "color": "var(--v-deepseek)",
+   "passed": 18
+  },
+  {
+   "key": "202612_kimi-k3.1-pro_codex",
+   "name": "Kimi K3.1 Pro",
+   "color": "var(--v-moonshot)",
+   "passed": 18
+  },
+  {
+   "key": "202612_glm-5.3_codex",
+   "name": "GLM-5.3",
+   "color": "var(--v-zai)",
+   "passed": 15
+  },
+  {
+   "key": "202609_kimi-k3_kimi-cli_paper",
+   "name": "Kimi K3",
+   "color": "var(--v-moonshot)",
+   "passed": 14
+  },
+  {
+   "key": "202612_hy4_codex",
+   "name": "Hunyuan 4.0",
+   "color": "var(--v-other)",
+   "passed": 13
+  }
+ ],
+ "cases": [
+  {
+   "task": 36,
+   "family": "BM57",
+   "name": "Geneva indexing table with overload clutch",
+   "name_zh": "带过载离合器的槽轮分度台",
+   "default": true,
+   "passed": 1
+  },
+  {
+   "task": 43,
+   "family": "W09",
+   "name": "Baby stroller",
+   "name_zh": "婴儿推车",
+   "default": true,
+   "passed": 1
+  },
+  {
+   "task": 34,
+   "family": "BM54",
+   "name": "Reversible dual-pawl ratchet wrench",
+   "name_zh": "可换向双棘爪棘轮扳手",
+   "default": false,
+   "passed": 1
+  }
+ ],
+ "designs": {
+  "36": {
+   "202611_gemini-4-neon-high_cursor": {
+    "up": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "passed",
+    "glb": "glb/202611_gemini-4-neon-high_cursor__t36.glb",
+    "evaluation": "PASS",
+    "msg_en": "All 17 functional checks pass in simulation, and no parts collide while it moves.",
+    "msg_zh": "仿真中 17 项功能检查全部通过，运动中零件没有互相穿透。",
+    "anim": "anim/202611_gemini-4-neon-high_cursor__t36.json"
+   },
+   "202612_gpt-6.2-astra_codex": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "base"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_gpt-6.2-astra_codex__t36.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "dwell_1",
+     "stopped_1"
+    ],
+    "red": [
+     {
+      "body": "index_table"
+     }
+    ],
+    "msg_en": "The table drifts during dwell; the table does not come to rest during dwell.",
+    "msg_zh": "停歇时转台在漂移；停歇时转台停不下来。",
+    "anim": "anim/202612_gpt-6.2-astra_codex__t36.json"
+   },
+   "202609_fable-5.1_cursor_paper": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "base"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_fable-5.1_cursor_paper__t36.glb",
+    "evaluation": "HARNESS_ERROR",
+    "red": [
+     {
+      "body": "clutch_pack",
+      "solids": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "msg_en": "Part “clutch_pack” is not one rigid piece: 6 solids (red) are not joined to its main body (gap over 0.1 mm), so the evaluator refuses to simulate it.",
+    "msg_zh": "零件“clutch_pack”不是一个整体：有 6 个实体（红色）和主体没有连上（间隙超过 0.1 mm），评测程序拒绝仿真。"
+   },
+   "202612_gpt-6.1-sol_codex": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_gpt-6.1-sol_codex__t36.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "stopped_0",
+     "quarter_1",
+     "stopped_1",
+     "resume_motion",
+     "resume_stop"
+    ],
+    "red": [
+     {
+      "body": "table"
+     }
+    ],
+    "msg_en": "The table does not come to rest during dwell; the table does not index a quarter turn; indexing does not resume after the jam is cleared (+1 more).",
+    "msg_zh": "停歇时转台停不下来；转台没有分度到 90°；障碍移开后不能恢复分度（另有 1 项）。",
+    "anim": "anim/202612_gpt-6.1-sol_codex__t36.json"
+   },
+   "202612_grok-4.7-high_cursor": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "base"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_grok-4.7-high_cursor__t36.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "quarter_1",
+     "stopped_1",
+     "slip",
+     "resume_motion",
+     "resume_station"
+    ],
+    "red": [
+     {
+      "body": "index_table"
+     }
+    ],
+    "msg_en": "The table does not index a quarter turn; the table does not come to rest during dwell; the overload clutch does not slip (+2 more).",
+    "msg_zh": "转台没有分度到 90°；停歇时转台停不下来；过载时离合器不打滑（另有 2 项）。",
+    "anim": "anim/202612_grok-4.7-high_cursor__t36.json"
+   },
+   "202609_gpt-6-astra_codex_paper": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_gpt-6-astra_codex_paper__t36.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [
+     {
+      "body": "detent_spring"
+     }
+    ],
+    "msg_en": "Spring “station_detent_spring” is driven past its declared working range, so the run stops.",
+    "msg_zh": "弹簧“station_detent_spring”被拉/压到超出它声明的工作范围，仿真中止。",
+    "anim": "anim/202609_gpt-6-astra_codex_paper__t36.json"
+   },
+   "202612_muse-wonder-1.0-high_cursor": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202609_grok-4.6_cursor_paper": {
+    "up": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_grok-4.6_cursor_paper__t36.glb",
+    "evaluation": "HARNESS_ERROR",
+    "red": [
+     {
+      "body": "driver",
+      "solids": [
+       1,
+       2,
+       4,
+       5,
+       6
+      ]
+     }
+    ],
+    "msg_en": "Part “driver” is not one rigid piece: 5 solids (red) are not joined to its main body (gap over 0.1 mm), so the evaluator refuses to simulate it.",
+    "msg_zh": "零件“driver”不是一个整体：有 5 个实体（红色）和主体没有连上（间隙超过 0.1 mm），评测程序拒绝仿真。"
+   },
+   "202612_deepseek-v4-pro_codex": {
+    "up": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "fixed": [
+     "base"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_deepseek-v4-pro_codex__t36.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "quarter_0",
+     "pin_contact_0",
+     "quarter_1",
+     "pin_contact_1",
+     "blocked",
+     "resume_motion",
+     "resume_station"
+    ],
+    "red": [
+     {
+      "body": "table"
+     },
+     {
+      "body": "drive_pin"
+     }
+    ],
+    "msg_en": "The table does not index a quarter turn; the drive pin never engages the Geneva wheel; the table keeps turning when it should be blocked (+2 more).",
+    "msg_zh": "转台没有分度到 90°；拨销始终没有拨到槽轮；被挡住时转台还在转（另有 2 项）。",
+    "anim": "anim/202612_deepseek-v4-pro_codex__t36.json"
+   },
+   "202612_kimi-k3.1-pro_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered (no executable scene).",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_glm-5.3_codex": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "base"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_glm-5.3_codex__t36.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "quarter_1",
+     "dwell_1",
+     "stopped_1",
+     "slip",
+     "resume_motion",
+     "preparation_no_index"
+    ],
+    "red": [
+     {
+      "body": "table"
+     },
+     {
+      "body": "input_shaft"
+     },
+     {
+      "body": "driver_output"
+     }
+    ],
+    "msg_en": "The table does not index a quarter turn; the table drifts during dwell; the table does not come to rest during dwell (+3 more).",
+    "msg_zh": "转台没有分度到 90°；停歇时转台在漂移；停歇时转台停不下来（另有 3 项）。",
+    "anim": "anim/202612_glm-5.3_codex__t36.json"
+   },
+   "202609_kimi-k3_kimi-cli_paper": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_kimi-k3_kimi-cli_paper__t36.glb",
+    "evaluation": "HARNESS_ERROR",
+    "red": [
+     {
+      "body": "geneva_wheel",
+      "solids": [
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "msg_en": "Part “geneva_wheel” is not one rigid piece: 3 solids (red) are not joined to its main body (gap over 0.1 mm), so the evaluator refuses to simulate it.",
+    "msg_zh": "零件“geneva_wheel”不是一个整体：有 3 个实体（红色）和主体没有连上（间隙超过 0.1 mm），评测程序拒绝仿真。"
+   },
+   "202612_hy4_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered (no executable scene).",
+    "msg_zh": "没有交付可运行的设计。"
+   }
+  },
+  "43": {
+   "202611_gemini-4-neon-high_cursor": {
+    "up": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "fixed": [
+     "ground"
+    ],
+    "status": "passed",
+    "glb": "glb/202611_gemini-4-neon-high_cursor__t43.glb",
+    "evaluation": "PASS",
+    "msg_en": "All 16 functional checks pass in simulation, and no parts collide while it moves.",
+    "msg_zh": "仿真中 16 项功能检查全部通过，运动中零件没有互相穿透。",
+    "anim": "anim/202611_gemini-4-neon-high_cursor__t43.json"
+   },
+   "202612_gpt-6.2-astra_codex": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "test_floor"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_gpt-6.2-astra_codex__t43.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "brake_engaged"
+    ],
+    "red": [
+     {
+      "body": "brake_rocker"
+     }
+    ],
+    "basis": "brake.engaged = engaged_fraction(): share of rear drums the body 'brake_rocker' touches (contact callback in binding.py); observed 0.0 in the braking window",
+    "msg_en": "The brake does not engage: the brake rocker never presses on the rear-wheel drums.",
+    "msg_zh": "刹车挂不上：刹车摇臂始终没有压到后轮的刹车鼓上。",
+    "anim": "anim/202612_gpt-6.2-astra_codex__t43.json"
+   },
+   "202609_fable-5.1_cursor_paper": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "floor"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_fable-5.1_cursor_paper__t43.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [
+     {
+      "body": "wheel_rl"
+     },
+     {
+      "body": "wheel_rr"
+     }
+    ],
+    "msg_en": "“floor” and “wheel_rl” pass through each other at t = 0.10 s; “floor” and “wheel_rr” pass through each other at t = 0.10 s.",
+    "msg_zh": "“floor”和“wheel_rl”互相穿透（t = 0.10 秒）；“floor”和“wheel_rr”互相穿透（t = 0.10 秒）。",
+    "anim": "anim/202609_fable-5.1_cursor_paper__t43.json"
+   },
+   "202612_gpt-6.1-sol_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_grok-4.7-high_cursor": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "floor"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_grok-4.7-high_cursor__t43.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "brake_engaged",
+     "roll_1"
+    ],
+    "red": [
+     {
+      "body": "brake_pedal"
+     }
+    ],
+    "basis": "brake.engaged comes from solver contacts between bodies named 'brake_pedal' and 'rear_axle' (contact callback in binding.py); failed checks brake_engaged and roll_*",
+    "msg_en": "The brake does not engage: the brake pedal's shoe never presses on the rear axle drum; the stroller also does not roll far enough.",
+    "msg_zh": "刹车挂不上：刹车踏板的闸片始终没有压到后轴上；推车也走不够远。",
+    "anim": "anim/202612_grok-4.7-high_cursor__t43.json"
+   },
+   "202609_gpt-6-astra_codex_paper": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_muse-wonder-1.0-high_cursor": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202609_grok-4.6_cursor_paper": {
+    "up": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "fixed": [
+     "ground"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_grok-4.6_cursor_paper__t43.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "payload",
+     "support",
+     "stability",
+     "steering",
+     "brake_motion",
+     "brake_engaged",
+     "roll_0",
+     "wheel_0",
+     "roll_1",
+     "fold_relock"
+    ],
+    "red": [
+     {
+      "body": "rear_frame"
+     },
+     {
+      "body": "wheel_rr"
+     }
+    ],
+    "msg_en": "The seat does not carry the specified payload; the frame sags beyond the limit under load; the stroller tilts beyond the limit (+6 more).",
+    "msg_zh": "座椅承载不到规定负载；负载下车架下沉超限；推车倾斜超限（另有 6 项）。",
+    "anim": "anim/202609_grok-4.6_cursor_paper__t43.json"
+   },
+   "202612_deepseek-v4-pro_codex": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "ground"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_deepseek-v4-pro_codex__t43.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [
+     {
+      "body": "front_axle"
+     },
+     {
+      "body": "wheel_fl"
+     },
+     {
+      "body": "wheel_rl"
+     }
+    ],
+    "msg_en": "“front_axle” and “wheel_fl” pass through each other at t = 0.10 s; “ground” and “wheel_rl” pass through each other at t = 0.10 s.",
+    "msg_zh": "“front_axle”和“wheel_fl”互相穿透（t = 0.10 秒）；“ground”和“wheel_rl”互相穿透（t = 0.10 秒）。",
+    "anim": "anim/202612_deepseek-v4-pro_codex__t43.json"
+   },
+   "202612_kimi-k3.1-pro_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered (no executable scene).",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_glm-5.3_codex": {
+    "up": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fixed": [
+     "ground"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_glm-5.3_codex__t43.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "steering",
+     "roll_0",
+     "wheel_0",
+     "roll_1",
+     "wheel_1"
+    ],
+    "red": [
+     {
+      "body": "chassis"
+     },
+     {
+      "body": "rear_wheel_left"
+     }
+    ],
+    "msg_en": "The stroller does not steer; the stroller does not roll far enough; the wheels do not turn.",
+    "msg_zh": "推车转不了向；推车推不动/走不够远；车轮不转。",
+    "anim": "anim/202612_glm-5.3_codex__t43.json"
+   },
+   "202609_kimi-k3_kimi-cli_paper": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_hy4_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered (budget exhausted).",
+    "msg_zh": "没有交付可运行的设计。"
+   }
+  },
+  "34": {
+   "202611_gemini-4-neon-high_cursor": {
+    "up": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "fixed": [
+     "fixture_base"
+    ],
+    "status": "passed",
+    "glb": "glb/202611_gemini-4-neon-high_cursor__t34.glb",
+    "evaluation": "PASS",
+    "msg_en": "All 20 functional checks pass in simulation, and no parts collide while it moves.",
+    "msg_zh": "仿真中 20 项功能检查全部通过，运动中零件没有互相穿透。",
+    "anim": "anim/202611_gemini-4-neon-high_cursor__t34.json"
+   },
+   "202612_gpt-6.2-astra_codex": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "fixture"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_gpt-6.2-astra_codex__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [],
+    "msg_en": "The simulation stops converging once the load is applied.",
+    "msg_zh": "加上负载后仿真不再收敛。"
+   },
+   "202609_fable-5.1_cursor_paper": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_gpt-6.1-sol_codex": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "fixture"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_gpt-6.1-sol_codex__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [
+     {
+      "body": "selector"
+     }
+    ],
+    "basis": "both elements are point_axis_spring stops between 'selector' (body_b) and its end stops on 'handle' (source body); the selector overruns them. Leaving the whole handle unmarked keeps the highlight local",
+    "msg_en": "Springs “selector_lower_stop_compliance” and “selector_upper_stop_compliance” are driven past their declared working range, so the run stops.",
+    "msg_zh": "弹簧“selector_lower_stop_compliance”、“selector_upper_stop_compliance”被拉/压到超出它声明的工作范围，仿真中止。",
+    "anim": "anim/202612_gpt-6.1-sol_codex__t34.json"
+   },
+   "202612_grok-4.7-high_cursor": {
+    "up": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_grok-4.7-high_cursor__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "return_0_1_0",
+     "return_0_1_1",
+     "return_0_-1_1",
+     "return_1_1_1",
+     "return_1_-1_1"
+    ],
+    "red": [
+     {
+      "body": "head"
+     }
+    ],
+    "msg_en": "The head backs off on the return stroke.",
+    "msg_zh": "回程时棘轮头跟着倒转。",
+    "anim": "anim/202612_grok-4.7-high_cursor__t34.json"
+   },
+   "202609_gpt-6-astra_codex_paper": {
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "fixed": [
+     "fixture"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_gpt-6-astra_codex_paper__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [],
+    "msg_en": "The simulation stops converging once the load is applied.",
+    "msg_zh": "加上负载后仿真不再收敛。"
+   },
+   "202612_muse-wonder-1.0-high_cursor": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202609_grok-4.6_cursor_paper": {
+    "up": [
+     -0.0,
+     -0.0,
+     1.0
+    ],
+    "fixed": [
+     "frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202609_grok-4.6_cursor_paper__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [],
+    "msg_en": "The simulation stops converging once the load is applied.",
+    "msg_zh": "加上负载后仿真不再收敛。"
+   },
+   "202612_deepseek-v4-pro_codex": {
+    "up": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "fixed": [
+     "base"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_deepseek-v4-pro_codex__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "red": [
+     {
+      "body": "head"
+     }
+    ],
+    "msg_en": "The simulation stops converging once the load is applied to “head”.",
+    "msg_zh": "加上负载后仿真不再收敛（负载加在“head”上）。",
+    "heuristic": true,
+    "anim": "anim/202612_deepseek-v4-pro_codex__t34.json"
+   },
+   "202612_kimi-k3.1-pro_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered (no executable scene).",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_glm-5.3_codex": {
+    "up": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "fixed": [
+     "world_frame"
+    ],
+    "status": "failed",
+    "glb": "glb/202612_glm-5.3_codex__t34.glb",
+    "evaluation": "NEEDS_REVISION",
+    "failed_checks": [
+     "return_0_1_0",
+     "return_0_1_1",
+     "advance_0_-1_0",
+     "return_0_-1_0",
+     "return_0_-1_1",
+     "advance_1_1_0",
+     "return_1_1_0",
+     "return_1_1_1",
+     "advance_1_-1_0",
+     "return_1_-1_0",
+     "return_1_-1_1"
+    ],
+    "red": [
+     {
+      "body": "head_gear"
+     }
+    ],
+    "msg_en": "The head backs off on the return stroke; the working stroke does not turn the drive head.",
+    "msg_zh": "回程时棘轮头跟着倒转；工作行程带不动棘轮头。",
+    "anim": "anim/202612_glm-5.3_codex__t34.json"
+   },
+   "202609_kimi-k3_kimi-cli_paper": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered.",
+    "msg_zh": "没有交付可运行的设计。"
+   },
+   "202612_hy4_codex": {
+    "status": "missing",
+    "msg_en": "No runnable design was delivered (budget exhausted).",
+    "msg_zh": "没有交付可运行的设计。"
+   }
+  }
+ }
+}

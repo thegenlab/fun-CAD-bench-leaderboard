@@ -1,6 +1,7 @@
 # Publishes the page at https://thegenlab.ai/funcad/leaderboard/.
-# thegenlab.ai is built from thegenlab/thegenlab.github.io; this workflow builds dist/index.html and commits it
-# there as src/projects/funcad/leaderboard/index.html, and that repository deploys it. It pushes with the
+# thegenlab.ai is built from thegenlab/thegenlab.github.io; this workflow builds dist/ and commits dist/index.html
+# there as src/projects/funcad/leaderboard/index.html and the rest of dist/ (the case views' models, clips and
+# three.js) as public/funcad/leaderboard/, served beside the page; that repository deploys it. It pushes with the
 # write deploy key of thegenlab.github.io whose private half is this repository's secret SITE_DEPLOY_KEY.
 name: Publish the page
 on:
@@ -26,6 +27,7 @@ jobs:
     env:
       SITE_BRANCH: ${{ inputs.branch || 'main' }}
       PAGE: src/projects/funcad/leaderboard/index.html
+      ASSETS: public/funcad/leaderboard
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,10 +50,14 @@ jobs:
       - name: Commit the page to thegenlab.github.io
         run: |
           cp dist/index.html "site-repo/$PAGE"
+          # The page loads these by relative URL from /funcad/leaderboard/; the directory holds nothing else.
+          mkdir -p "site-repo/$ASSETS"
+          rsync -a --delete --exclude /index.html dist/ "site-repo/$ASSETS/"
           cd site-repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$PAGE"
+          git add -A "$ASSETS"
           if git diff --cached --quiet && [ "$SITE_BRANCH" = main ]; then echo "page unchanged"; exit 0; fi
           git commit --allow-empty -m "FunCADBench leaderboard: page from thegenlab/fun-CAD-bench-leaderboard@${GITHUB_SHA::7}"
           if [ "$SITE_BRANCH" != main ]; then git push --force origin "HEAD:refs/heads/$SITE_BRANCH"; exit 0; fi

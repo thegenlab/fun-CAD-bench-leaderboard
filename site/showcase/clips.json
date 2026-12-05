@@ -1,0 +1,303 @@
+{
+ "1": {
+  "big": "clips/t01.webp",
+  "entry": "202612_muse-wonder-1.0-high_cursor",
+  "frames": 52,
+  "small": "clips/t01-s.webp",
+  "trial_s": 6.5
+ },
+ "10": {
+  "big": "clips/t10.webp",
+  "entry": "202612_grok-4.7-high_cursor",
+  "frames": 38,
+  "small": "clips/t10-s.webp",
+  "trial_s": 4.8
+ },
+ "11": {
+  "big": "clips/t11.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 24,
+  "small": "clips/t11-s.webp",
+  "trial_s": 1.84
+ },
+ "12": {
+  "big": "clips/t12.webp",
+  "entry": "202612_hy4_codex",
+  "frames": 24,
+  "small": "clips/t12-s.webp",
+  "trial_s": 0.72
+ },
+ "13": {
+  "big": "clips/t13.webp",
+  "entry": "202612_gpt-6.1-sol_codex",
+  "frames": 24,
+  "small": "clips/t13-s.webp",
+  "trial_s": 1.2
+ },
+ "14": {
+  "big": "clips/t14.webp",
+  "entry": "202612_muse-wonder-1.0-high_cursor",
+  "frames": 30,
+  "small": "clips/t14-s.webp",
+  "trial_s": 3.75
+ },
+ "15": {
+  "big": "clips/t15.webp",
+  "entry": "202612_muse-wonder-1.0-high_cursor",
+  "frames": 64,
+  "small": "clips/t15-s.webp",
+  "trial_s": 12.0
+ },
+ "16": {
+  "big": "clips/t16.webp",
+  "entry": "202612_glm-5.3_codex",
+  "frames": 26,
+  "small": "clips/t16-s.webp",
+  "trial_s": 3.2
+ },
+ "17": {
+  "big": "clips/t17.webp",
+  "entry": "202612_glm-5.3_codex",
+  "frames": 24,
+  "small": "clips/t17-s.webp",
+  "trial_s": 1.7
+ },
+ "18": {
+  "big": "clips/t18.webp",
+  "entry": "202612_deepseek-v4-pro_codex",
+  "frames": 48,
+  "small": "clips/t18-s.webp",
+  "trial_s": 6.0
+ },
+ "19": {
+  "big": "clips/t19.webp",
+  "entry": "202612_gpt-6.2-astra_codex",
+  "frames": 43,
+  "small": "clips/t19-s.webp",
+  "trial_s": 5.37
+ },
+ "2": {
+  "big": "clips/t02.webp",
+  "entry": "202612_deepseek-v4-pro_codex",
+  "frames": 64,
+  "small": "clips/t02-s.webp",
+  "trial_s": 10.0
+ },
+ "20": {
+  "big": "clips/t20.webp",
+  "entry": "202612_gpt-6.2-astra_codex",
+  "frames": 25,
+  "small": "clips/t20-s.webp",
+  "trial_s": 3.12
+ },
+ "21": {
+  "big": "clips/t21.webp",
+  "entry": "202612_muse-wonder-1.0-high_cursor",
+  "frames": 64,
+  "small": "clips/t21-s.webp",
+  "trial_s": 16.0
+ },
+ "22": {
+  "big": "clips/t22.webp",
+  "entry": "202612_gpt-6.1-sol_codex",
+  "frames": 64,
+  "small": "clips/t22-s.webp",
+  "trial_s": 8.5
+ },
+ "23": {
+  "big": "clips/t23.webp",
+  "entry": "202612_kimi-k3.1-pro_codex",
+  "frames": 40,
+  "small": "clips/t23-s.webp",
+  "trial_s": 5.0
+ },
+ "24": {
+  "big": "clips/t24.webp",
+  "entry": "202612_deepseek-v4-pro_codex",
+  "frames": 26,
+  "small": "clips/t24-s.webp",
+  "trial_s": 3.2
+ },
+ "25": {
+  "big": "clips/t25.webp",
+  "entry": "202612_glm-5.3_codex",
+  "frames": 24,
+  "small": "clips/t25-s.webp",
+  "trial_s": 1.5
+ },
+ "26": {
+  "big": "clips/t26.webp",
+  "entry": "202612_kimi-k3.1-pro_codex",
+  "frames": 24,
+  "small": "clips/t26-s.webp",
+  "trial_s": 3.0
+ },
+ "27": {
+  "big": "clips/t27.webp",
+  "entry": "202612_glm-5.3_codex",
+  "frames": 24,
+  "small": "clips/t27-s.webp",
+  "trial_s": 2.4
+ },
+ "28": {
+  "big": "clips/t28.webp",
+  "entry": "202612_hy4_codex",
+  "frames": 32,
+  "small": "clips/t28-s.webp",
+  "trial_s": 4.0
+ },
+ "29": {
+  "big": "clips/t29.webp",
+  "entry": "202612_gpt-6.1-sol_codex",
+  "frames": 24,
+  "small": "clips/t29-s.webp",
+  "trial_s": 3.0
+ },
+ "3": {
+  "big": "clips/t03.webp",
+  "entry": "202612_hy4_codex",
+  "frames": 24,
+  "small": "clips/t03-s.webp",
+  "trial_s": 2.5
+ },
+ "30": {
+  "big": "clips/t30.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 42,
+  "small": "clips/t30-s.webp",
+  "trial_s": 5.25
+ },
+ "31": {
+  "big": "clips/t31.webp",
+  "entry": "202612_grok-4.7-high_cursor",
+  "frames": 24,
+  "small": "clips/t31-s.webp",
+  "trial_s": 3.0
+ },
+ "32": {
+  "big": "clips/t32.webp",
+  "entry": "202612_gpt-6.2-astra_codex",
+  "frames": 32,
+  "small": "clips/t32-s.webp",
+  "trial_s": 4.0
+ },
+ "33": {
+  "big": "clips/t33.webp",
+  "entry": "202612_grok-4.7-high_cursor",
+  "frames": 64,
+  "small": "clips/t33-s.webp",
+  "trial_s": 11.0
+ },
+ "34": {
+  "big": "clips/t34.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 56,
+  "small": "clips/t34-s.webp",
+  "trial_s": 7.0
+ },
+ "35": {
+  "big": "clips/t35.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 38,
+  "small": "clips/t35-s.webp",
+  "trial_s": 4.8
+ },
+ "36": {
+  "big": "clips/t36.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 33,
+  "small": "clips/t36-s.webp",
+  "trial_s": 4.12
+ },
+ "37": {
+  "big": "clips/t37.webp",
+  "entry": "202612_gpt-6.1-sol_codex",
+  "frames": 24,
+  "small": "clips/t37-s.webp",
+  "trial_s": 1.6
+ },
+ "38": {
+  "big": "clips/t38.webp",
+  "entry": "202612_deepseek-v4-pro_codex",
+  "frames": 26,
+  "small": "clips/t38-s.webp",
+  "trial_s": 3.2
+ },
+ "39": {
+  "big": "clips/t39.webp",
+  "entry": "202612_grok-4.7-high_cursor",
+  "frames": 24,
+  "small": "clips/t39-s.webp",
+  "trial_s": 3.0
+ },
+ "4": {
+  "big": "clips/t04.webp",
+  "entry": "202612_kimi-k3.1-pro_codex",
+  "frames": 24,
+  "small": "clips/t04-s.webp",
+  "trial_s": 2.4
+ },
+ "40": {
+  "big": "clips/t40.webp",
+  "entry": "202612_gpt-6.1-sol_codex",
+  "frames": 32,
+  "small": "clips/t40-s.webp",
+  "trial_s": 4.0
+ },
+ "41": {
+  "big": "clips/t41.webp",
+  "entry": "202612_grok-4.7-high_cursor",
+  "frames": 64,
+  "small": "clips/t41-s.webp",
+  "trial_s": 8.0
+ },
+ "42": {
+  "big": "clips/t42.webp",
+  "entry": "202612_gpt-6.2-astra_codex",
+  "frames": 24,
+  "small": "clips/t42-s.webp",
+  "trial_s": 2.52
+ },
+ "43": {
+  "big": "clips/t43.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 36,
+  "small": "clips/t43-s.webp",
+  "trial_s": 4.5
+ },
+ "44": {
+  "big": "clips/t44.webp",
+  "entry": "202611_gemini-4-neon-high_cursor",
+  "frames": 51,
+  "small": "clips/t44-s.webp",
+  "trial_s": 6.4
+ },
+ "45": {
+  "big": "clips/t45.webp",
+  "entry": "202612_gpt-6.2-astra_codex",
+  "frames": 24,
+  "small": "clips/t45-s.webp",
+  "trial_s": 2.4
+ },
+ "5": {
+  "big": "clips/t05.webp",
+  "entry": "202612_hy4_codex",
+  "frames": 24,
+  "small": "clips/t05-s.webp",
+  "trial_s": 1.5
+ },
+ "6": {
+  "big": "clips/t06.webp",
+  "entry": "202612_gpt-6.2-astra_codex",
+  "frames": 30,
+  "small": "clips/t06-s.webp",
+  "trial_s": 3.75
+ },
+ "8": {
+  "big": "clips/t08.webp",
+  "entry": "202612_kimi-k3.1-pro_codex",
+  "frames": 27,
+  "small": "clips/t08-s.webp",
+  "trial_s": 3.4
+ }
+}
