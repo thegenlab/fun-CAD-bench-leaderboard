@@ -22,7 +22,7 @@ CASES = [  # task, shown by default
 ]
 DEFAULT_OTHERS = ["202612_gpt-6.2-astra_codex", "202609_fable-5.1_cursor_paper"]
 # ---------------- binding: signal -> bodies ----------------
-def binding_signal_bodies(path):
+def binding_signal_bodies(path, joints=None):
     """{signal or port name: [body ids]} from a binding.py, by static reading.
     Follows variables, local functions and lambdas; `reference=`-style keywords are left out."""
     try:
@@ -43,7 +43,16 @@ def binding_signal_bodies(path):
             return node.args[0].value
         return None
 
+    joints = joints or {}
     for n in ast.walk(tree):
+        # moving, reference, ... = helper(model, "<joint id>"): the joint's body_a and body_b
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Tuple) \
+                and isinstance(n.value, ast.Call):
+            jid = next((a.value for a in n.value.args if isinstance(a, ast.Constant) and a.value in joints), None)
+            names = [e.id if isinstance(e, ast.Name) else None for e in n.targets[0].elts]
+            if jid and len(names) >= 2:
+                if names[0]: var_body[names[0]] = joints[jid]["body_a"]
+                if names[1]: var_body[names[1]] = joints[jid]["body_b"]
         if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
             b = body_of(n.value)
             if b: var_body[n.targets[0].id] = b
@@ -138,6 +147,18 @@ CHECK_TEXT = {"BM57": {
 # Blame read by hand where the binding names bodies only through strings in callbacks, so that the static
 # reading of binding.py cannot follow it. Each entry states its basis.
 OVERRIDES = {
+    ("202612_gpt-6.1-sol_codex", 34): {
+        "red": [{"body": "selector"}],
+        "basis": "both elements are point_axis_spring stops between 'selector' (body_b) and its end stops on 'handle' "
+                 "(source body); the selector overruns them. Leaving the whole handle unmarked keeps the highlight local",
+    },
+    ("202612_grok-4.7-high_cursor", 43): {
+        "red": [{"body": "brake_pedal"}],
+        "msg_en": "The brake does not engage: the brake pedal's shoe never presses on the rear axle drum; the stroller also does not roll far enough.",
+        "msg_zh": "刹车挂不上：刹车踏板的闸片始终没有压到后轴上；推车也走不够远。",
+        "basis": "brake.engaged comes from solver contacts between bodies named 'brake_pedal' and 'rear_axle' (contact "
+                 "callback in binding.py); failed checks brake_engaged and roll_*",
+    },
     ("202612_gpt-6.2-astra_codex", 43): {
         "red": [{"body": "brake_rocker"}],
         "msg_en": "The brake does not engage: the brake rocker never presses on the rear-wheel drums.",
@@ -260,7 +281,7 @@ def classify(entry, task):
         en.append(f"“{a}” and “{b}” pass through each other" + (f" at t = {v['time_s']:.2f} s" if when == "motion" and v.get("time_s") is not None else " in the assembled pose"))
         zh.append(f"“{a}”和“{b}”互相穿透" + (f"（t = {v['time_s']:.2f} 秒）" if when == "motion" and v.get("time_s") is not None else "（装配初始位置）"))
     # 3. runtime errors
-    sigmap = binding_signal_bodies(tdir / "binding" / "binding.py")
+    sigmap = binding_signal_bodies(tdir / "binding" / "binding.py", {j["id"]: j for j in scene.get("joints", [])})
     eq = {e["id"]: e for e in (scene.get("equivalent_elasticity") or {}).get("elements", [])}
     for tt in tests:
         err = ((tt.get("failure") or {}).get("error") or "")
@@ -276,7 +297,8 @@ def classify(entry, task):
                 m.group(1), (m.group(1).lower().replace("_", " "), m.group(1)))
             q_en = join([f"“{i}”" for i in ids], False); q_zh = join([f"“{i}”" for i in ids], True)
             are = "are" if len(ids) > 1 else "is"
-            en.append(f"spring{'s' if len(ids) > 1 else ''} {q_en} {what[0].replace('is ', are + ' ', 1)}, so the run stops")
+            phrase = what[0].replace("is ", are + " ", 1).replace(" its ", " their " if len(ids) > 1 else " its ")
+            en.append(f"spring{'s' if len(ids) > 1 else ''} {q_en} {phrase}, so the run stops")
             zh.append(f"弹簧{q_zh}{what[1]}，仿真中止")
         elif "did not establish convergence" in err or "converge" in err:
             ports = [k for k in sigmap if "resist" in k or "brake" in k or "load" in k]
