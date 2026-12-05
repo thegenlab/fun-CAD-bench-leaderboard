@@ -1,11 +1,11 @@
-"""Build showcase.json (+ glb/, anim/) for the leaderboard's case comparison (site/showcase.js).
+"""Build showcase.json (+ glb/, anim/) for the leaderboard's case comparison (site/showcase/showcase.js).
 
 usage: python3 scripts/showcase/build.py WORK OUT
 WORK holds, per entry E (a directory name under submissions/) and task N:
   rel/E/submission-*/tasks/task-NN/{design,binding,result.json}   the entry's archive, extracted
   evals/E__tN/                                                     `funcadbench eval -o` of that design and binding
   out/glb/E__tN.glb + .json                                        scripts/showcase/step2glb.py of the design
-OUT receives showcase.json, glb/ and anim/; publish it next to the page as showcase/.
+OUT is site/showcase/: it receives showcase.json, glb/ and anim/, which build.py (the page's) copies beside the page.
 The failure reasons come only from the evaluator's own output (template-result.json, the initial geometry audit,
 the error of a stopped run); blamed bodies follow from it through scene.json and a static reading of binding.py,
 or from OVERRIDES (read by hand, each with its basis).

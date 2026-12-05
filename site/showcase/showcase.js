@@ -1,6 +1,6 @@
 // Case comparison on the leaderboard page: the same task, the passing design next to failing ones,
 // rendered with three.js. Every part is translucent; the parts the evaluation blames are red.
-// Data: showcase/showcase.json (built by scripts/showcase.py), meshes showcase/glb/*.glb,
+// Data: showcase/showcase.json (built by scripts/showcase/build.py), meshes showcase/glb/*.glb,
 // motion showcase/anim/*.json (body poses of the evaluated trial).
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";

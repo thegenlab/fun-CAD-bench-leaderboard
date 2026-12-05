@@ -5,19 +5,23 @@
     python3 scripts/build.py --check    # check only
     python3 scripts/build.py --preview  # as the first, for a page search engines should not index
 
-The page is one self-contained file: the data is embedded in site/index.html at
-the line `/*__DATA__*/`.
+The data is embedded in site/index.html at the line `/*__DATA__*/`. The page's other files ship
+beside it: site/showcase/ (case comparison and task clips, made by scripts/showcase/) and site/vendor/
+(three.js) are copied to dist/ as they are.
 """
 import argparse
 import datetime
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+# Files the page loads by relative URL, copied from site/ to dist/ beside index.html.
+ASSET_DIRS = ("showcase", "vendor")
 TRACKS = ("harness", "open")
 PROTOCOLS = ("v1", "paper")
 MODES = ("self-report", "official")
@@ -398,6 +402,13 @@ def main():
     out.parent.mkdir(exist_ok=True)
     out.write_text(template.replace(MARKER, "window.FUNCADBENCH = " + payload + ";"), encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB)")
+    for name in ASSET_DIRS:
+        dst = out.parent / name
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(ROOT / "site" / name, dst)
+        size = sum(f.stat().st_size for f in dst.rglob("*") if f.is_file())
+        print(f"copied site/{name}/ to {dst.relative_to(ROOT)}/ ({size // 1024} KB)")
     return 0
 
 

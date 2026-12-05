@@ -267,7 +267,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation M
 .stat span { display: block; font-size: 13.5px; margin-top: 4px; }
 .stat small { display: block; color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
 footer { border-top: 1px solid var(--line); color: var(--text-3); font-size: 12.5px; padding: 18px 0 40px; }
-/* case comparison (site/showcase.js) */
+/* case comparison (site/showcase/showcase.js) */
 .matrix td.name .clip-s { display: inline-block; width: 72px; height: 54px; vertical-align: middle; margin: -4px 10px -4px 0; border-radius: 6px; }
 .matrix tr.who-passed .clip-b { float: left; margin: 4px 18px 8px 0; width: 320px; }
 .matrix tr.who-passed .clip-b img { width: 320px; height: 240px; display: block; border-radius: 8px; background: radial-gradient(120% 90% at 50% 35%, var(--surface), var(--page)); }
@@ -1053,7 +1053,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: s
   renderAll();
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module" src="showcase/showcase.js"></script>
 </body>
 </html>

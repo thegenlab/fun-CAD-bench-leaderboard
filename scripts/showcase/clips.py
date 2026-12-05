@@ -6,7 +6,7 @@ WORK/chosen.txt lists "task entry" (the design that passed the local re-evaluati
   design:  WORK/rel/<entry>/submission-*/tasks/task-NN/design (or WORK/ce_bundle/inputs/<entry>/...)
   eval:    WORK/evals/<entry>__tN/ (funcadbench eval -o)        mesh: WORK/out/glb/<entry>__tN.glb (made if missing)
 WORK is served at http://127.0.0.1:$PORT/ during the run (render.html loads the files from there).
-OUT receives clips/tNN.webp (640x480), clips/tNN-s.webp (160x120, every other frame) and clips.json.
+OUT (site/showcase/) receives clips/tNN.webp (640x480), clips/tNN-s.webp (160x120, every other frame) and clips.json.
 """
 import glob, json, math, os, shutil, subprocess, sys, tempfile
 from pathlib import Path

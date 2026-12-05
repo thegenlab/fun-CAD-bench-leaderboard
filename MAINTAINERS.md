@@ -14,7 +14,10 @@ For the people who merge entries and publish the page. Submitters need only the 
 | `submissions/<entry>/` | One entry: `metadata.yaml`, `results.json`, and `official.json` once tasks have been evaluated again |
 | `data/reliability.json` | Evidence on the evaluation itself, shown on the About page: same-model binding agreement, fault injection |
 | `site/index.html` | The page template |
-| `scripts/build.py` | Checks every entry and builds `dist/index.html` |
+| `site/showcase/` | The case comparison below the table and the Tasks view's clips: `showcase.js`, and the files `scripts/showcase/` made from it (models, motion, clips) |
+| `site/vendor/three/` | three.js r171 (MIT), which `showcase.js` loads |
+| `scripts/build.py` | Checks every entry and builds `dist/`: `index.html`, with `site/showcase/` and `site/vendor/` copied beside it |
+| `scripts/showcase/` | Makes the files of `site/showcase/` from entries' designs and local re-evaluations of them (see below) |
 | `.github/workflows/` | `check.yml` checks the entries of every pull request; `automerge.yml` merges entry-only pull requests (`scripts/gate.py`); `sync-site.yml` publishes the page from `main` to thegenlab.ai |
 | `assets/readme/` | The logo and the link buttons of the README |
 
@@ -136,15 +139,17 @@ python3 scripts/build.py --check    # check only
 python3 scripts/build.py --preview  # a page that asks search engines not to index it
 ```
 
-`dist/index.html` is one self-contained file with no external requests.
+`dist/` holds `index.html`, with the data embedded, and copies of `site/showcase/` and `site/vendor/`, which
+the page loads by relative URL. It makes no external requests: three.js ships with it.
 
 ## The page
 
 The page is at https://thegenlab.ai/funcad/leaderboard/. thegenlab.ai is built from
 [thegenlab/thegenlab.github.io](https://github.com/thegenlab/thegenlab.github.io); this repository keeps
 GitHub Pages off. On every push to `main`, and once when the repository becomes public, `sync-site.yml`
-builds `dist/index.html` and commits it to that repository as `src/projects/funcad/leaderboard/index.html`;
-its own deployment then publishes it within a few minutes. While this repository is private the workflow
+builds `dist/` and commits `dist/index.html` to that repository as `src/projects/funcad/leaderboard/index.html`
+and the rest of `dist/` as `public/funcad/leaderboard/` (mirrored: files gone from `dist/` are removed there),
+which is served beside the page; its own deployment then publishes both within a few minutes. While this repository is private the workflow
 publishes nothing.
 
 It pushes with a deploy key: the public half is a write deploy key of thegenlab.github.io titled
@@ -165,6 +170,23 @@ rm site_key site_key.pub
 To test the sync while the repository is private, run the workflow by hand with a branch other than
 `main` (`gh workflow run sync-site.yml -f branch=leaderboard-sync-test`): it pushes the page to that
 branch of thegenlab.github.io, which you then delete.
+
+## The case comparison and the task clips
+
+Below the table the page compares, in 3D, the passing design of a task with failing designs of other
+entries, the failing parts in red; the Tasks view shows a looping clip of one passing design per task.
+Their files in `site/showcase/` are made by hand, not by the workflows, because they need each design
+evaluated again: the entries' archives hold the verdicts but not the per-check results.
+
+1. Evaluate the designs with FunCADBench: `funcadbench eval --task N --design D --binding B -o
+   WORK/evals/<entry>__tN --no-sandbox`. Keep a clip's design only if it passes again.
+2. `scripts/showcase/step2glb.py` turns a design into a model; `scripts/showcase/build.py WORK site/showcase`
+   writes `showcase.json`, `glb/` and `anim/`. Its `CASES` and `REFERENCE` pick the comparison;
+   failing parts follow from the evaluator's output, and `OVERRIDES` holds the few read by hand, each with its basis.
+3. `scripts/showcase/clips.py WORK site/showcase` renders the clips with headless Chromium (the usage is
+   at the top of the file).
+
+Remove files a new run no longer writes (`glb/`, `anim/`, `clips/`) before committing.
 
 ## The paper's entries
 
