@@ -133,7 +133,7 @@ function start() {
 
   // ---------- rows and views ----------
   function renderRows() {
-    for (const v of views) { v.controls.dispose(); }
+    for (const v of views) { v.controls.dispose(); lazy.unobserve(v.el); }
     views.length = 0;
     const host = ROOT.querySelector(".cases-rows");
     host.innerHTML = "";
@@ -210,7 +210,7 @@ function start() {
         '<div class="cap-top"><i class="dot" style="background:' + e.color + '"></i><span class="cap-name">' + esc(e.name) +
         "</span>" + badge + "</div>" + (msg ? '<p class="cap-msg">' + esc(msg) +
         (d.heuristic ? ' <span class="muted">(' + esc(t("heur")) + ")</span>" : "") + "</p>" : "");
-      if (!v.ready && d.glb) v.el.querySelector(".v3d-msg").textContent = t("loading");
+      if (!v.ready && v.started && d.glb) v.el.querySelector(".v3d-msg").textContent = t("loading");
       updateTimeLabel(v);
     }
   }
@@ -236,7 +236,10 @@ function start() {
       syncRow(v.row, v); dirty = true;
     });
     views.push(v);
-    load(v.design.glb).then((gltf) => {
+    // fetch the mesh only when the view comes near the screen: the block sits below the table
+    v.el.querySelector(".v3d-msg").textContent = "";
+    lazy.observe(v.el);
+    v.start = () => load(v.design.glb).then((gltf) => {
       v.root = gltf.scene.clone(true);
       styleModel(v);
       v.scene.add(v.root);
@@ -267,6 +270,15 @@ function start() {
       dirty = true;
     }).catch(() => { v.el.querySelector(".v3d-msg").textContent = "×"; });
   }
+
+  const lazy = new IntersectionObserver((items) => {
+    for (const it of items) {
+      if (!it.isIntersecting) continue;
+      lazy.unobserve(it.target);
+      const v = views.find((x) => x.el === it.target);
+      if (v && v.start && !v.started) { v.started = true; v.el.querySelector(".v3d-msg").textContent = t("loading"); v.start(); }
+    }
+  }, { rootMargin: "400px 0px" });
 
   function load(url) {
     if (!glbCache.has(url)) glbCache.set(url, new Promise((ok, no) => loader.load(BASE + url, ok, undefined, no)));

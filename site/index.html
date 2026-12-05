@@ -268,7 +268,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation M
 .stat small { display: block; color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
 footer { border-top: 1px solid var(--line); color: var(--text-3); font-size: 12.5px; padding: 18px 0 40px; }
 /* case comparison (site/showcase.js) */
-.cases { margin: 26px 0 30px; }
+.cases { margin: 40px 0 10px; }
 .cases-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
 .cases-head h2 { margin: 0 0 4px; }
 .cases-head p { margin: 0; max-width: 760px; font-size: 14px; }
@@ -340,12 +340,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: s
   <section class="view" id="view-leaderboard">
     <h1 data-i18n="lb_h1"></h1>
     <p class="lede" data-i18n="lb_lede"></p>
-    <section class="cases" id="cases" data-base="showcase/">
-      <div class="cases-head"></div>
-      <div class="cases-pick"></div>
-      <div class="cases-rows"></div>
-      <p class="muted cases-src" id="cases-src"></p>
-    </section>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="panel">
       <div class="panel-head">
@@ -356,6 +350,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: s
       <div class="scroll"><table id="board"><thead></thead><tbody></tbody></table></div>
     </div>
     <ul class="notes" id="notes"></ul>
+    <section class="cases" id="cases" data-base="showcase/">
+      <div class="cases-head"></div>
+      <div class="cases-pick"></div>
+      <div class="cases-rows"></div>
+      <p class="muted cases-src" id="cases-src"></p>
+    </section>
   </section>
 
   <section class="view" id="view-tasks">
