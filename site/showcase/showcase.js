@@ -53,7 +53,8 @@ function start() {
   const TXT = {
     en: {
       h: "Where the models differ",
-      sub: "Same task, side by side. Every part is drawn translucent; the parts the evaluation blames for the failure are red. Drag a view to turn the whole row.",
+      sub: "Same task, side by side. The parts the evaluation blames for the failure are red; X-ray draws every part translucent, Solid shows the design as built. Drag a view to turn the whole row.",
+      view: "View", xray: "X-ray", solid: "Solid",
       models: "Models", add: "+ Model", cases: "Cases", more: "More cases",
       task: "Task", only: "Only {name} passed", passedBy: "{n} of {m} passed",
       pass: "Passed", fail: "Not passed", none: "No design",
@@ -65,7 +66,8 @@ function start() {
     },
     zh: {
       h: "模型差在哪",
-      sub: "同一道题横向对比。所有零件半透明显示，评测判定出问题的零件标成红色。拖动任一视图，整行一起转。",
+      sub: "同一道题横向对比。评测判定出问题的零件标成红色；X 光视角让所有零件半透明，实体视角显示设计本来的样子。拖动任一视图，整行一起转。",
+      view: "视角", xray: "X 光", solid: "实体",
       models: "模型", add: "+ 模型", cases: "题目", more: "更多题目",
       task: "第 {id} 题", only: "只有 {name} 通过", passedBy: "{m} 个模型中 {n} 个通过",
       pass: "通过", fail: "未通过", none: "没有设计",
@@ -89,6 +91,9 @@ function start() {
   const views = [];         // {el, row, scene, camera, controls, design, root, bodies, anim, fit}
   const rows = new Map();   // task id -> {dir, dist, playing, phase, views:[]}
   let dirty = true;
+  const MODE_KEY = "funcadbench.caseView";
+  let mode = "xray";        // "xray": every part translucent; "solid": the design's own colours, opaque
+  try { if (localStorage.getItem(MODE_KEY) === "solid") mode = "solid"; } catch (e) { /* storage blocked */ }
 
   // ---------- renderer: one canvas behind the page, one scissor box per view ----------
   const canvas = document.createElement("canvas");
@@ -113,6 +118,7 @@ function start() {
     DATA = d;
     selected = d.default_entries.slice();
     shownCases = d.cases.filter((c) => c.default).map((c) => c.task);
+    ROOT.classList.toggle("solid", mode === "solid");
     renderChrome();
     renderRows();
   }).catch(() => { ROOT.hidden = true; });
@@ -146,8 +152,18 @@ function start() {
       html += chip(on, '<i class="dot" style="background:' + e.color + '"></i>' + esc(e.name) +
         ' <span class="muted">' + e.passed + "/" + DATA.task_count + "</span>", 'data-entry="' + e.key + '"');
     }
+    html += '</div><div class="pick-row"><span class="pick-label">' + esc(t("view")) + "</span>";
+    for (const m of ["xray", "solid"]) html += chip(mode === m, esc(t(m)), 'data-mode="' + m + '"');
     html += "</div>";
     pick.innerHTML = html;
+    pick.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      mode = b.getAttribute("data-mode");
+      try { localStorage.setItem(MODE_KEY, mode); } catch (e) { /* storage blocked */ }
+      ROOT.classList.toggle("solid", mode === "solid");
+      renderChrome();
+      for (const v of views) if (v.root) applyMode(v);
+      dirty = true;
+    }));
     pick.querySelectorAll("[data-entry]").forEach((b) => b.addEventListener("click", () => {
       const k = b.getAttribute("data-entry");
       if (selected.includes(k)) { if (selected.length > 1) selected = selected.filter((x) => x !== k); }
@@ -290,13 +306,18 @@ function start() {
       if (!moving.isEmpty()) {
         const sa = all.getSize(new THREE.Vector3()).length(), sm = moving.getSize(new THREE.Vector3()).length();
         if (sa > 1.8 * sm) box = moving.clone().expandByScalar(sm * 0.08);
-        // a floor or table far larger than the mechanism: fade it further
+        // a floor or table far larger than the mechanism: fade it further (and keep it see-through when solid)
         for (const id of v.design.fixed || []) {
           const b = v.bodies.get(id); if (!b) continue;
           if (new THREE.Box3().setFromObject(b.node).getSize(new THREE.Vector3()).length() > 1.8 * sm)
-            b.node.traverse((o) => { if (o.isMesh && o.material.depthWrite === false) o.material.opacity = 0.05; });
+            b.node.traverse((o) => {
+              const m = o.isMesh && o.userData.mats; if (!m || m.hit) return;
+              m.xray.opacity = 0.05;
+              Object.assign(m.solid, { transparent: true, opacity: 0.35, depthWrite: false });
+            });
         }
       }
+      applyMode(v);
       const sphere = box.getBoundingSphere(new THREE.Sphere());
       v.fit = { c: sphere.center, r: sphere.radius || 1 };
       v.camera.near = v.fit.r / 100; v.camera.far = v.fit.r * 100; v.camera.updateProjectionMatrix();
@@ -338,33 +359,55 @@ function start() {
     v.bodies = new Map();
     v.redMeshes = [];
     v.root.traverse((o) => {
-      if (!o.isMesh) return;
+      if (!o.isMesh || o.userData.ghost) return;
       if (!o.geometry.getAttribute("normal")) o.geometry.computeVertexNormals();
       const [body, solid] = o.name.split("#");
       const sol = solid ? +solid : 0;
       const hit = blame.has(body) && (blame.get(body) === null || blame.get(body).has(sol));
-      const src = o.material && o.material.color ? o.material.color.clone() : new THREE.Color(0.7, 0.7, 0.7);
-      let mat;
+      // the design's own colour: step2glb writes one colour per solid as COLOR_0 (sRGB)
+      const glass = o.material && o.material.color ? o.material.color.clone() : new THREE.Color(0.7, 0.7, 0.7);
+      const ca = o.geometry.getAttribute("color");
+      const src = glass.clone();
+      if (ca) src.setRGB(ca.getX(0), ca.getY(0), ca.getZ(0), THREE.SRGBColorSpace);
+      const m = { hit };
       if (hit) {
-        (v.redMeshes || (v.redMeshes = [])).push(o);
-        mat = new THREE.MeshStandardMaterial({ color: RED, emissive: new THREE.Color("#4a0a0d"), roughness: 0.55, metalness: 0.05,
-                                               transparent: true, opacity: 0.94, side: THREE.DoubleSide });
-        o.renderOrder = 2;
+        v.redMeshes.push(o);
+        m.xray = new THREE.MeshStandardMaterial({ color: RED, emissive: new THREE.Color("#4a0a0d"), roughness: 0.55, metalness: 0.05,
+                                                  transparent: true, opacity: 0.94, side: THREE.DoubleSide });
+        m.solid = new THREE.MeshStandardMaterial({ color: RED, emissive: new THREE.Color("#4a0a0d"), roughness: 0.5, metalness: 0.05,
+                                                   side: THREE.DoubleSide });
+        // when solid, a blamed part hidden behind others still shows through faintly
+        const ghost = new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0.3,
+                                                                                depthTest: false, depthWrite: false }));
+        ghost.renderOrder = 4; ghost.userData.ghost = true; o.add(ghost);
+        m.order = { xray: 2, solid: 0 };
       } else {
-        const tint = src.clone().lerp(new THREE.Color(isDark ? 0x8d96a1 : 0xc3ccd6), isDark ? 0.6 : 0.7);
-        mat = new THREE.MeshLambertMaterial({ color: tint, transparent: true, opacity: isDark ? 0.13 : 0.16,
-                                              depthWrite: false, side: THREE.DoubleSide });
-        o.renderOrder = 1;
+        const tint = glass.clone().lerp(new THREE.Color(isDark ? 0x8d96a1 : 0xc3ccd6), isDark ? 0.6 : 0.7);
+        m.xray = new THREE.MeshLambertMaterial({ color: tint, transparent: true, opacity: isDark ? 0.13 : 0.16,
+                                                 depthWrite: false, side: THREE.DoubleSide });
+        m.solid = new THREE.MeshStandardMaterial({ color: src, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide });
+        m.order = { xray: 1, solid: 0 };
       }
-      o.material = mat;
+      o.userData.mats = m;
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), hit ? edgeRed : edgeGlass);
-      edges.renderOrder = hit ? 3 : 1;
+      edges.userData.mats = { xray: hit ? edgeRed : edgeGlass,
+                              solid: hit ? edgeRed : new THREE.LineBasicMaterial({ color: src.clone().multiplyScalar(0.45), transparent: true, opacity: 0.55 }),
+                              order: { xray: hit ? 3 : 1, solid: 0 } };
       o.add(edges);
     });
     // body nodes are the parents of the solid meshes; remember their rest matrices for motion
     v.root.traverse((o) => {
       if (!o.isMesh && o.name && !o.name.includes("#") && o.children.some((c) => c.isMesh && c.name.startsWith(o.name + "#")))
         v.bodies.set(o.name, { node: o, rest: o.matrix.clone() });
+    });
+  }
+
+  // X-ray or solid: swap each mesh's material and draw order; the ghost of a blamed part shows only when solid
+  function applyMode(v) {
+    v.root.traverse((o) => {
+      if (o.userData.ghost) { o.visible = mode === "solid"; return; }
+      const m = o.userData.mats; if (!m) return;
+      o.material = m[mode]; o.renderOrder = m.order[mode];
     });
   }
 
