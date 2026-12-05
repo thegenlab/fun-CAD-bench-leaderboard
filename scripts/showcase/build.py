@@ -215,10 +215,12 @@ def classify(entry, task):
     body_ids = [b["id"] for b in scene["bodies"]]
     glb = f"glb/{entry}__t{task}.glb"
     g = scene.get("gravity_m_s2") or [0, 0, -9.81]
-    gn = math.sqrt(sum(x * x for x in g)) or 1.0
+    gn = math.sqrt(sum(x * x for x in g))
+    if gn < 1e-9: g, gn = [0, 0, -9.81], 9.81              # no gravity declared: z up
     geo_info = {"up": [round(-x / gn, 4) for x in g], "fixed": sorted(fixed)}
     ed = eval_dir(entry, task)
-    summ = ed / f"task-{task}.json"
+    summ = ed / f"task-{task:02d}.json"
+    if not summ.exists(): summ = ed / f"task-{task}.json"
     if not summ.exists():
         return {**geo_info, "status": "failed", "glb": glb, "pending": True, "msg_en": "Evaluation still running.", "msg_zh": "评测还在跑。"}
     s = json.load(open(summ))

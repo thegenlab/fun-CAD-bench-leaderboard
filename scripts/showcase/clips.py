@@ -45,7 +45,7 @@ def main():
             continue
         ddir = design_dir(entry, n)
         ev = WORK / "evals" / f"{entry}__t{n}"
-        summ = json.load(open(ev / f"task-{n}.json"))
+        summ = json.load(open(next(p for p in (ev / f"task-{n:02d}.json", ev / f"task-{n}.json") if p.exists())))
         if summ["status"] != "passed":
             print(n, entry, "not passed locally; skipped"); continue
         poses = sorted(glob.glob(str(ev / ".runtime_runs/projects/*/runs/r01/template_runs/a001/tests/*/*/body_poses.jsonl")))
@@ -61,7 +61,8 @@ def main():
         anim = stage / f"t{n}.anim.json"
         sc.build_anim(poses[0], anim, None, rep.get("duration_s"))
         scene = json.load(open(ddir / "scene.json"))
-        g = scene.get("gravity_m_s2") or [0, 0, -9.81]; gn = math.sqrt(sum(x * x for x in g)) or 1
+        g = scene.get("gravity_m_s2") or [0, 0, -9.81]; gn = math.sqrt(sum(x * x for x in g))
+        if gn < 1e-9: g, gn = [0, 0, -9.81], 9.81          # no gravity declared: z up
         meta = {"glb": "/" + str(glb.relative_to(WORK)), "anim": "/" + str(anim.relative_to(WORK)),
                 "up": [-x / gn for x in g], "fixed": [b["id"] for b in scene["bodies"] if b.get("fixed")]}
         (stage / f"t{n}.meta.json").write_text(json.dumps(meta))
