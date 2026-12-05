@@ -267,6 +267,55 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation M
 .stat span { display: block; font-size: 13.5px; margin-top: 4px; }
 .stat small { display: block; color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
 footer { border-top: 1px solid var(--line); color: var(--text-3); font-size: 12.5px; padding: 18px 0 40px; }
+/* case comparison (site/showcase.js) */
+.cases { margin: 26px 0 30px; }
+.cases-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
+.cases-head h2 { margin: 0 0 4px; }
+.cases-head p { margin: 0; max-width: 760px; font-size: 14px; }
+.cases-legend { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.cases-legend .sw { width: 14px; height: 10px; border-radius: 3px; display: inline-block; margin-left: 10px; }
+.sw-red { background: #e5484d; }
+.sw-glass { background: rgba(140,150,163,.28); border: 1px solid var(--line-strong); }
+.cases-pick { margin: 14px 0 6px; display: grid; gap: 8px; }
+.pick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pick-label { font-size: 12.5px; color: var(--text-3); width: 52px; }
+.cases-pick .chip { font-size: 12.5px; padding: 4px 10px; }
+.cases-pick .chip .muted { font-size: 11.5px; }
+.cases-pick .chip[aria-pressed="true"] .muted { color: inherit; opacity: .7; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.case-row { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px 14px; margin-top: 12px; }
+.case-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.case-title h3 { margin: 0; font-size: 15.5px; }
+.case-stat { font-size: 13px; }
+.case-tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.case-tools button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; }
+.case-tools .scrub { width: 140px; accent-color: var(--accent); }
+.case-grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.case-cell { margin: 0; min-width: 0; }
+.v3d { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 8px; border: 1px solid var(--line); cursor: grab; touch-action: none;
+  background: radial-gradient(120% 90% at 50% 35%, var(--surface), var(--page)); }
+.v3d:active { cursor: grabbing; }
+.v3d:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.case-cell.passed .v3d { border-color: color-mix(in srgb, var(--pass) 45%, var(--line)); }
+.case-cell.missing .v3d { cursor: default; background: repeating-linear-gradient(135deg, var(--page) 0 8px, var(--surface) 8px 16px); }
+.v3d-msg { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; }
+.v3d-ring { position: absolute; border: 2px solid #e5484d; border-radius: 50%; pointer-events: none; z-index: 11;
+  box-shadow: 0 0 0 3px rgba(229,72,77,.18); animation: ring 1.8s ease-in-out infinite; }
+@keyframes ring { 50% { box-shadow: 0 0 0 7px rgba(229,72,77,.05); } }
+@media (prefers-reduced-motion: reduce) { .v3d-ring { animation: none; } }
+.v3d-t { position: absolute; right: 8px; bottom: 6px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.case-cell figcaption { padding: 7px 2px 0; }
+.cap-top { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+.cap-name { font-weight: 600; }
+.cap-top b { font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-left: auto; }
+.b-pass { background: color-mix(in srgb, var(--pass) 16%, transparent); color: var(--pass-text); }
+.b-fail { background: rgba(229,72,77,.14); color: #c0282d; }
+.b-none { background: var(--chip); color: var(--text-2); }
+.cap-msg { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--text-2); }
+.cases-src { font-size: 12px; margin: 8px 2px 0; }
+.cases-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 10; }
+@media (prefers-color-scheme: dark) { .b-fail { color: #ff7b80; } }
+@media (max-width: 760px) { .case-grid { grid-template-columns: repeat(min(var(--n, 3), 2), minmax(0, 1fr)); } .case-tools { margin-left: 0; } }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
 </style>
 </head>
@@ -291,6 +340,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: s
   <section class="view" id="view-leaderboard">
     <h1 data-i18n="lb_h1"></h1>
     <p class="lede" data-i18n="lb_lede"></p>
+    <section class="cases" id="cases" data-base="showcase/">
+      <div class="cases-head"></div>
+      <div class="cases-pick"></div>
+      <div class="cases-rows"></div>
+      <p class="muted cases-src" id="cases-src"></p>
+    </section>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="panel">
       <div class="panel-head">
@@ -993,5 +1048,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: s
   renderAll();
 })();
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
+<script type="module" src="showcase/showcase.js"></script>
 </body>
 </html>
