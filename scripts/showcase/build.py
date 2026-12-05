@@ -13,9 +13,8 @@ or from OVERRIDES (read by hand, each with its basis).
 import ast, glob, json, math, os, re, shutil, sys
 from pathlib import Path
 
-TMP = Path(sys.argv[1])
 LB = Path(__file__).resolve().parents[2]
-OUT = Path(sys.argv[2])
+TMP = OUT = None          # set by the command line (or by an importer)
 REFERENCE = "202611_gemini-4-neon-high_cursor"
 CASES = [  # task, shown by default
     (36, True), (43, True), (34, False),
@@ -417,4 +416,6 @@ def main():
                "entries": entries, "cases": cases, "designs": designs}, open(OUT / "showcase.json", "w"), ensure_ascii=False, indent=1)
 
 
-main()
+if __name__ == "__main__":
+    TMP, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+    main()

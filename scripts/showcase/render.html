@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const q = new URLSearchParams(location.search);
+const W = +q.get("w") || 480, H = +q.get("h") || 360;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7d828c, 2.0));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); scene.add(fill);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 1e7);
+const meta = await (await fetch(q.get("meta"))).json();          // {glb, anim, up, fixed}
+const gltf = await new Promise((ok, no) => new GLTFLoader().load(meta.glb, ok, undefined, no));
+const anim = meta.anim ? await (await fetch(meta.anim)).json() : null;
+const root = gltf.scene; scene.add(root);
+const up = new THREE.Vector3().fromArray(meta.up || [0, 0, 1]).normalize();
+camera.up.copy(up);
+const qUp = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
+const bodies = new Map();
+root.traverse((o) => {
+  if (o.isMesh) {
+    const c = o.geometry.getAttribute("color");
+    const col = new THREE.Color(); if (c) col.setRGB(c.getX(0), c.getY(0), c.getZ(0), THREE.SRGBColorSpace); else col.set(0xb0b0b0);
+    const fixed = (meta.fixed || []).includes(o.name.split("#")[0]);
+    o.material = new THREE.MeshStandardMaterial({ color: col, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide,
+      transparent: fixed, opacity: fixed ? 0.55 : 1, depthWrite: !fixed });
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30),
+      new THREE.LineBasicMaterial({ color: col.clone().multiplyScalar(0.45), transparent: true, opacity: 0.6 }));
+    o.add(e);
+  } else if (o.name && !o.name.includes("#") && o.children.some((c) => c.isMesh && c.name.startsWith(o.name + "#"))) {
+    bodies.set(o.name, { node: o, rest: o.matrix.clone() });
+  }
+});
+root.updateMatrixWorld(true);
+const all = new THREE.Box3().setFromObject(root), moving = new THREE.Box3();
+for (const [id, b] of bodies) if (!(meta.fixed || []).includes(id)) moving.expandByObject(b.node);
+let box = all;
+if (!moving.isEmpty()) {
+  const sa = all.getSize(new THREE.Vector3()).length(), sm = moving.getSize(new THREE.Vector3()).length();
+  if (sa > 1.8 * sm) {
+    box = moving.clone().expandByScalar(sm * 0.06);
+    for (const id of meta.fixed || []) { const b = bodies.get(id); if (b && new THREE.Box3().setFromObject(b.node).getSize(new THREE.Vector3()).length() > 1.8 * sm) b.node.traverse((o) => { if (o.isMesh) o.material.opacity = 0.18; }); }
+  }
+}
+const sph = box.getBoundingSphere(new THREE.Sphere());
+const dir = new THREE.Vector3(1, -1.25, 0.85).normalize().applyQuaternion(qUp);
+const dist = sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * 0.8;
+camera.near = sph.radius / 50; camera.far = sph.radius * 200; camera.updateProjectionMatrix();
+const pose = (f, i) => { const o = i * 7; return [new THREE.Vector3(f[o] * 1000, f[o + 1] * 1000, f[o + 2] * 1000), new THREE.Quaternion(f[o + 4], f[o + 5], f[o + 6], f[o + 3])]; };
+const inv0 = anim ? anim.bodies.map((_, i) => { const [p, r] = pose(anim.f[0], i); return new THREE.Matrix4().compose(p, r, new THREE.Vector3(1, 1, 1)).invert(); }) : [];
+function setTime(time) {
+  const follow = new THREE.Vector3(); let n = 0;
+  if (anim) {
+    const ts = anim.t; let k = 0; while (k + 1 < ts.length && ts[k + 1] <= time) k++;
+    const k2 = Math.min(k + 1, ts.length - 1), w = k2 === k ? 0 : Math.min(1, Math.max(0, (time - ts[k]) / (ts[k2] - ts[k])));
+    anim.bodies.forEach((id, i) => {
+      const b = bodies.get(id); if (!b) return;
+      const [pa, qa] = pose(anim.f[k], i), [pb, qb] = pose(anim.f[k2], i);
+      pa.lerp(pb, w); qa.slerp(qb, w);
+      if (!(meta.fixed || []).includes(id)) { const [p0] = pose(anim.f[0], i); follow.add(pa.clone().sub(p0)); n++; }
+      b.node.matrixAutoUpdate = false;
+      b.node.matrix.copy(new THREE.Matrix4().compose(pa, qa, new THREE.Vector3(1, 1, 1)).multiply(inv0[i]).multiply(b.rest));
+      b.node.matrixWorldNeedsUpdate = true;
+    });
+  }
+  const c = sph.center.clone().add(n ? follow.divideScalar(n) : follow);
+  camera.position.copy(c).addScaledVector(dir, dist); camera.lookAt(c);
+  sun.position.copy(camera.position).add(up.clone().multiplyScalar(dist)); fill.position.copy(c).sub(dir.clone().multiplyScalar(dist));
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL("image/png");
+}
+window.SHOW = { duration: anim ? anim.t[anim.t.length - 1] : 0, setTime };
+window.READY = true;
+</script></body></html>

@@ -8,6 +8,45 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const ROOT = document.getElementById("cases");
 if (ROOT) start();
+clips();
+
+// Tasks view: a small looping clip of one passing design per task (scripts/showcase/clips.py), a larger one when the
+// row is opened. The table is redrawn by the page script; the clips are put back after each redraw.
+function clips() {
+  const table = document.getElementById("matrix");
+  if (!table) return;
+  const BASE = (document.getElementById("cases") || table).getAttribute("data-base") || "showcase/";
+  const CAP = {
+    en: (name, s) => "Passing design by " + name + ", moving as in its evaluated trial (" + s + " s, looped).",
+    zh: (name, s) => "通过设计来自 " + name + "，播放的是它在评测中的运动（" + s + " 秒试验，循环）。",
+  };
+  const lang = () => (document.documentElement.lang || "en").startsWith("zh") ? "zh" : "en";
+  Promise.all([fetch(BASE + "clips.json").then((r) => r.json()), fetch(BASE + "showcase.json").then((r) => r.json())])
+    .then(([index, show]) => {
+      const names = {}; for (const e of show.entries) names[e.key] = e.name;
+      const decorate = () => {
+        table.querySelectorAll("tr.row[data-task]").forEach((tr) => {
+          const id = tr.getAttribute("data-task"), c = index[id], cell = tr.querySelector("td.name");
+          if (!cell || cell.querySelector(".clip-s")) return;
+          const img = document.createElement(c ? "img" : "span");
+          img.className = "clip-s";
+          if (c) { img.src = BASE + c.small; img.loading = "lazy"; img.alt = ""; img.width = 72; img.height = 54; }
+          cell.prepend(img);
+          const more = document.getElementById("tp-" + id);
+          if (c && more && !more.querySelector(".clip-b")) {
+            const td = more.querySelector("td[colspan]");
+            const fig = document.createElement("figure");
+            fig.className = "clip-b";
+            fig.innerHTML = '<img loading="lazy" alt="" width="320" height="240" src="' + BASE + c.big + '"><figcaption class="muted small"></figcaption>';
+            fig.querySelector("figcaption").textContent = CAP[lang()](names[c.entry] || c.entry, c.trial_s);
+            td.prepend(fig);
+          }
+        });
+      };
+      decorate();
+      new MutationObserver(decorate).observe(table, { childList: true, subtree: true });
+    }).catch(() => {});
+}
 
 function start() {
   const BASE = ROOT.getAttribute("data-base") || "showcase/";
