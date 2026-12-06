@@ -1,0 +1,963 @@
+{
+ "benchmark": "FunCADBench",
+ "results": {
+  "1": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 54332530,
+     "cached_input_tokens": 53687552,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 257573,
+     "turns": 3,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 16697858,
+     "cached_input_tokens": 16283136,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 107956,
+     "turns": 2,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "2": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 27308893,
+     "cached_input_tokens": 27124408,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 209722,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 5928362,
+     "cached_input_tokens": 5827308,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 49882,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "3": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 21586614,
+     "cached_input_tokens": 20869932,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 109831,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4624590,
+     "cached_input_tokens": 4524008,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 34747,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "4": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 32097704,
+     "cached_input_tokens": 30521704,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 210564,
+     "turns": 4,
+     "turns_with_usage": 4
+    },
+    "reviewer": {
+     "input_tokens": 17319581,
+     "cached_input_tokens": 16979464,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 179620,
+     "turns": 4,
+     "turns_with_usage": 3
+    }
+   }
+  },
+  "5": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 58866207,
+     "cached_input_tokens": 57453896,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 205086,
+     "turns": 4,
+     "turns_with_usage": 4
+    },
+    "reviewer": {
+     "input_tokens": 22236077,
+     "cached_input_tokens": 21812824,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 166552,
+     "turns": 4,
+     "turns_with_usage": 4
+    }
+   }
+  },
+  "6": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 34949010,
+     "cached_input_tokens": 33783108,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 128582,
+     "turns": 3,
+     "turns_with_usage": 3
+    },
+    "reviewer": {
+     "input_tokens": 11809441,
+     "cached_input_tokens": 11553472,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 111654,
+     "turns": 3,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "7": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 33924116,
+     "cached_input_tokens": 33174016,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 224836,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 8871419,
+     "cached_input_tokens": 8631144,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 65919,
+     "turns": 3,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "8": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 24568248,
+     "cached_input_tokens": 24394408,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 169910,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 3336034,
+     "cached_input_tokens": 3237764,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 25522,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "9": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 98208104,
+     "cached_input_tokens": 87194092,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 449493,
+     "turns": 18,
+     "turns_with_usage": 17
+    },
+    "reviewer": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 0,
+     "turns": 1,
+     "turns_with_usage": 0
+    }
+   }
+  },
+  "10": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 48661426,
+     "cached_input_tokens": 47098768,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 213766,
+     "turns": 3,
+     "turns_with_usage": 3
+    },
+    "reviewer": {
+     "input_tokens": 22473061,
+     "cached_input_tokens": 22007440,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 206166,
+     "turns": 3,
+     "turns_with_usage": 3
+    }
+   }
+  },
+  "11": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 72872613,
+     "cached_input_tokens": 67778624,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 458335,
+     "turns": 11,
+     "turns_with_usage": 9
+    },
+    "reviewer": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 0,
+     "turns": 1,
+     "turns_with_usage": 0
+    }
+   }
+  },
+  "12": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 37505815,
+     "cached_input_tokens": 37319328,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 241713,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 2609161,
+     "cached_input_tokens": 2511100,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 29667,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "13": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 71024092,
+     "cached_input_tokens": 69229052,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 350390,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 5755981,
+     "cached_input_tokens": 5574980,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 59853,
+     "turns": 3,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "14": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 33677506,
+     "cached_input_tokens": 33514496,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 229605,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 2610306,
+     "cached_input_tokens": 2520456,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 20307,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "15": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 18905150,
+     "cached_input_tokens": 18746924,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 147092,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 2519460,
+     "cached_input_tokens": 2421576,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 19174,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "16": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 19951401,
+     "cached_input_tokens": 19806028,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 167969,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4432712,
+     "cached_input_tokens": 4322684,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 44141,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "17": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 28460148,
+     "cached_input_tokens": 28269272,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 119340,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 6199290,
+     "cached_input_tokens": 6083720,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 41273,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "18": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 28432679,
+     "cached_input_tokens": 27880708,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 249450,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 5610461,
+     "cached_input_tokens": 5415220,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 47784,
+     "turns": 2,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "19": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 69351010,
+     "cached_input_tokens": 67781072,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 426753,
+     "turns": 3,
+     "turns_with_usage": 3
+    },
+    "reviewer": {
+     "input_tokens": 17109051,
+     "cached_input_tokens": 16757656,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 148048,
+     "turns": 3,
+     "turns_with_usage": 3
+    }
+   }
+  },
+  "20": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 45238644,
+     "cached_input_tokens": 44546364,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 274186,
+     "turns": 3,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 13740607,
+     "cached_input_tokens": 13529632,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 118150,
+     "turns": 3,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "21": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 53045262,
+     "cached_input_tokens": 50851776,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 384564,
+     "turns": 5,
+     "turns_with_usage": 4
+    },
+    "reviewer": {
+     "input_tokens": 6114234,
+     "cached_input_tokens": 5989660,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 59410,
+     "turns": 2,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "22": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 33945806,
+     "cached_input_tokens": 33745532,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 204951,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4637883,
+     "cached_input_tokens": 4541048,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 56358,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "23": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 44116390,
+     "cached_input_tokens": 43904408,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 265531,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 3933471,
+     "cached_input_tokens": 3832036,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 27599,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "24": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 22747421,
+     "cached_input_tokens": 22607648,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 166658,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 3848506,
+     "cached_input_tokens": 3757128,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 32271,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "25": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 35641881,
+     "cached_input_tokens": 35485096,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 258840,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 8836041,
+     "cached_input_tokens": 8554428,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 68097,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "26": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 22699101,
+     "cached_input_tokens": 22485272,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 169052,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4153694,
+     "cached_input_tokens": 4039684,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 27104,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "27": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 34687783,
+     "cached_input_tokens": 34473468,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 251892,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4747437,
+     "cached_input_tokens": 4624636,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 34118,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "28": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 16723488,
+     "cached_input_tokens": 16562960,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 105316,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 2937090,
+     "cached_input_tokens": 2846072,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 24829,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "29": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 24282071,
+     "cached_input_tokens": 24126068,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 128610,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4881881,
+     "cached_input_tokens": 4771500,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 36425,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "30": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 45609085,
+     "cached_input_tokens": 45376676,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 260410,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 2390475,
+     "cached_input_tokens": 2291092,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 21213,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "31": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 34496388,
+     "cached_input_tokens": 33998016,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 187840,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 8832812,
+     "cached_input_tokens": 8609360,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 74431,
+     "turns": 2,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "32": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 48496464,
+     "cached_input_tokens": 47816568,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 320385,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 3881921,
+     "cached_input_tokens": 3664184,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 23042,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "33": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 0,
+     "turns": 1,
+     "turns_with_usage": 0
+    }
+   }
+  },
+  "34": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 48258407,
+     "cached_input_tokens": 47675616,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 286014,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 8041716,
+     "cached_input_tokens": 7847884,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 58962,
+     "turns": 2,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "35": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 140429055,
+     "cached_input_tokens": 124390280,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 562022,
+     "turns": 22,
+     "turns_with_usage": 21
+    },
+    "reviewer": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 0,
+     "turns": 1,
+     "turns_with_usage": 0
+    }
+   }
+  },
+  "36": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 46932200,
+     "cached_input_tokens": 45470504,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 321730,
+     "turns": 3,
+     "turns_with_usage": 3
+    },
+    "reviewer": {
+     "input_tokens": 10037484,
+     "cached_input_tokens": 9761044,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 97269,
+     "turns": 3,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "37": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 21979685,
+     "cached_input_tokens": 21462752,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 174864,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 4186159,
+     "cached_input_tokens": 4066292,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 27650,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "38": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 19389392,
+     "cached_input_tokens": 19236596,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 125218,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 1501402,
+     "cached_input_tokens": 1339856,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 17363,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "39": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 18194654,
+     "cached_input_tokens": 17797180,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 132086,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 5431819,
+     "cached_input_tokens": 5299308,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 62527,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "40": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 36346932,
+     "cached_input_tokens": 35964844,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 225207,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 3678500,
+     "cached_input_tokens": 3577988,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 24958,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "41": {
+   "status": "passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 38362749,
+     "cached_input_tokens": 37904616,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 237369,
+     "turns": 1,
+     "turns_with_usage": 1
+    },
+    "reviewer": {
+     "input_tokens": 3610606,
+     "cached_input_tokens": 3515480,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 35069,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "42": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 50170409,
+     "cached_input_tokens": 44489968,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 369767,
+     "turns": 13,
+     "turns_with_usage": 12
+    },
+    "reviewer": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 0,
+     "turns": 1,
+     "turns_with_usage": 0
+    }
+   }
+  },
+  "43": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 50335506,
+     "cached_input_tokens": 49602188,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 316072,
+     "turns": 2,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 14605352,
+     "cached_input_tokens": 14366120,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 180489,
+     "turns": 3,
+     "turns_with_usage": 2
+    }
+   }
+  },
+  "44": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 105425646,
+     "cached_input_tokens": 103087272,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 486296,
+     "turns": 4,
+     "turns_with_usage": 4
+    },
+    "reviewer": {
+     "input_tokens": 4935046,
+     "cached_input_tokens": 4800900,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 56277,
+     "turns": 2,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "45": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 23547199,
+     "cached_input_tokens": 22696156,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 207663,
+     "turns": 5,
+     "turns_with_usage": 2
+    },
+    "reviewer": {
+     "input_tokens": 5906369,
+     "cached_input_tokens": 5808028,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 81487,
+     "turns": 1,
+     "turns_with_usage": 1
+    }
+   }
+  },
+  "46": {
+   "status": "not_passed",
+   "usage": {
+    "constructor": {
+     "input_tokens": 62209232,
+     "cached_input_tokens": 60972836,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 384426,
+     "turns": 3,
+     "turns_with_usage": 3
+    },
+    "reviewer": {
+     "input_tokens": 22812080,
+     "cached_input_tokens": 22485552,
+     "cache_write_input_tokens": 0,
+     "output_tokens": 276092,
+     "turns": 3,
+     "turns_with_usage": 3
+    }
+   }
+  }
+ }
+}
