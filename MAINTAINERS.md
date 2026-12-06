@@ -40,6 +40,13 @@ into the working tree and read as data, only after the merge is confined to the 
 `build.py` (from `main`, without the token) read them; links and submodules are refused. To check a pull
 request without merging it: `gh workflow run automerge.yml -f pr=<number>` (report only).
 
+Since 2 December 2026 GitHub blocks `pull_request_target` in public repositories unless an Actions
+policy allows it; without one every run of `automerge.yml` ends in `startup_failure` at once. This
+repository has such a policy, "Allow pull_request_target for automerge.yml" (Settings → Actions →
+Policies), limited to `.github/workflows/automerge.yml` and the events `pull_request_target` and
+`workflow_dispatch`. Keep it that way: allow no other workflow, and add an event there before this workflow
+uses it. `gh api repos/thegenlab/fun-CAD-bench-leaderboard/actions/policies` shows it.
+
 An automatically merged entry is self-reported. What the check cannot see is left to the maintainers
 afterwards: look through new entries from time to time, evaluate a sample again (below), and remove an entry
 whose data turns out incomplete or whose data address stops opening.
