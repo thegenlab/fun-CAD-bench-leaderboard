@@ -1,0 +1,22 @@
+name: "MiniMax-M4"
+organization: "FunCADBench team"
+model: "MiniMax-M4"
+agent: "codebuddy"
+reasoning: "high"
+
+status: team               # run and evaluated by the FunCADBench team; data in this repository's Releases
+
+track: harness
+protocol: v1
+date: "2026-12-05"
+sandbox: gvisor
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_minimax-m4_codebuddy/202612_minimax-m4_codebuddy_submission.tar.gz"
+
+medians:
+  active_minutes: 115.6
+
+notes: >-
+  Run on FunCAD-Harness main (597b06d) in a Linux GPU container using CodeBuddy
+  Code CLI 2.188.1 through a custom CliAdapter routing to an enterprise gateway
+  (web search and web fetch disabled, reasoning effort high; per-turn token
+  usage extracted from modelUsage).
