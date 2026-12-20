@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # Files the page loads by relative URL, copied from site/ to dist/ beside index.html.
 ASSET_DIRS = ("showcase", "vendor")
 TRACKS = ("harness", "open")
-PROTOCOLS = ("v1", "paper")
+MIXED = "internal-v2-mixed"
+PROTOCOLS = ("v1", "paper", MIXED)
 MODES = ("self-report", "official")
 COMMON = ("name", "organization", "track", "date")
 HARNESS = ("model", "agent", "reasoning", "protocol")
@@ -266,8 +267,16 @@ def load_entry(directory, task_ids, mode, problems, prices, providers, team):
         if protocol == "paper":
             if not isinstance(reviewer, dict) or not all(reviewer.get(k) for k in ("model", "reasoning")):
                 bad("a paper entry must name the fixed reviewer's model and reasoning")
+        elif protocol == MIXED:
+            if status != "team":
+                bad("internal-v2-mixed is reserved for team runs")
+            if (meta.get("model"), meta.get("agent"), meta.get("reasoning"), meta.get("sandbox")) != (
+                    "gpt-6.3-astra", "codex", "high", "full"):
+                bad("internal-v2-mixed requires Codex GPT-6.3 Astra high in the full sandbox")
+            if reviewer != {"model": "gpt-6-astra", "agent": "codex", "reasoning": "medium"}:
+                bad("internal-v2-mixed requires a fresh Codex GPT-6 Astra medium reviewer")
         elif reviewer:
-            bad("reviewer is only for paper entries: under protocol v1 the reviewer is the constructor's model")
+            bad("protocol v1 uses the constructor's own model as reviewer")
         if meta.get("sandbox") not in (None, *SANDBOXES):
             bad(f"sandbox must be one of {SANDBOXES} (`bench report` writes it)")
     else:
@@ -317,10 +326,10 @@ def load_entry(directory, task_ids, mode, problems, prices, providers, team):
         "organization": meta.get("organization"),
         "model": meta.get("model"), "agent": meta.get("agent"), "reasoning": meta.get("reasoning"),
         "protocol": protocol if track == "harness" else None,
-        "reviewer": reviewer if protocol == "paper" else None,
+        "reviewer": reviewer if protocol in ("paper", MIXED) else None,
         # shared-proc: run in a container whose /proc the sandbox shared; gvisor: the full sandbox in a
         # gVisor kernel (PROTOCOL.md).
-        "sandbox": (meta.get("sandbox") or "full") if protocol == "v1" else None,
+        "sandbox": (meta.get("sandbox") or "full") if protocol in ("v1", MIXED) else None,
         "models": meta.get("models"), "method": meta.get("method"),
         "provider": provider_of(meta, track, providers, bad),
         "autonomous": human.lower() in ("none", "no") if track == "open" else None,

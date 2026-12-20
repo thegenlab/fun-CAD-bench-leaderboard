@@ -1,0 +1,26 @@
+name: GPT-6.3 Astra
+organization: FunCADBench team
+model: gpt-6.3-astra
+agent: codex
+reasoning: high
+track: harness
+protocol: internal-v2-mixed
+status: team
+reviewer:
+  model: gpt-6-astra
+  agent: codex
+  reasoning: medium
+date: "2026-12-20"
+sandbox: full
+artifacts: "https://github.com/thegenlab/fun-CAD-bench-leaderboard/releases/download/submission-202612_gpt-6.3-astra_codex_team-mixed/202612_gpt-6.3-astra_codex_team-mixed_submission.tar.gz"
+medians:
+  active_minutes: 33.5
+notes: >-
+  Team experiment on all 46 v1 tasks at FunCADBench 2ca2f7671b2cd6ee7733ba8b09d0df026cc637e7.
+  Modified Harness (development snapshot 47a7ca05 plus local changes including streaming
+  CPU transfers and larger reviewer inputs). No v1 task declared structural motion rules.
+  One attempt per task, three active hours, 40 minutes per binding, 300 seconds per
+  simulation and 600 seconds per audit. Fresh fixed reviewer at each binding; no post-hoc
+  review or replay. Operators managed scheduling and deployment only. Task 7 reached
+  the budget reserve. Task 46 ended with a partial delivery at revision 6; its last
+  design with a binding is revision 5. Both count as not passed.
